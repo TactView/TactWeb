@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T00:00:00Z",
+  "title": "Design System: TactView",
+  "extensions": {
+    "colorMeta": {
+      "gold": { "role": "primary", "displayName": "Sanded Gold", "canonical": "#b0854d", "tonalRamp": ["#2a1e0f", "#45321a", "#634927", "#856337", "#b0854d", "#c69f6c", "#dcc29c", "#f1e6d4"] },
+      "gold-light": { "role": "primary", "displayName": "Lit Gold", "canonical": "#d6b27a", "tonalRamp": ["#2e2312", "#4c3a1f", "#6e552f", "#957444", "#bc9660", "#d6b27a", "#e6cfa8", "#f5ecdc"] },
+      "gold-dim": { "role": "primary", "displayName": "Unlit Gold", "canonical": "#7a6743", "tonalRamp": ["#1e1910", "#332b1c", "#4c412b", "#655638", "#7a6743", "#9a8763", "#c0b190", "#e8e0cd"] },
+      "board": { "role": "neutral", "displayName": "Stand Board", "canonical": "#0d0c0a", "tonalRamp": ["#0d0c0a", "#1f1d19", "#35322c", "#4f4b43", "#6d685e", "#928c80", "#bdb8ad", "#ebe8e2"] },
+      "ink": { "role": "neutral", "displayName": "Cut-Vinyl Ink", "canonical": "#17120a", "tonalRamp": ["#17120a", "#2b2214", "#433622", "#5f4d33", "#7f6a4b", "#a48f6f", "#cbbca2", "#eee7da"] },
+      "cream": { "role": "neutral", "displayName": "Hall Cream", "canonical": "#ebe3d2", "tonalRamp": ["#2a2720", "#46413a", "#666056", "#8a8376", "#aea698", "#cdc5b4", "#ebe3d2", "#f8f5ee"] },
+      "bezel": { "role": "neutral", "displayName": "Bezel Black", "canonical": "#000000", "tonalRamp": ["#000000", "#151515", "#2b2b2b", "#444444", "#626262", "#868686", "#b3b3b3", "#e6e6e6"] },
+      "seam-on-gold": { "role": "neutral", "displayName": "Seam on Gold", "canonical": "rgba(48, 32, 8, 0.32)" },
+      "seam-on-board": { "role": "neutral", "displayName": "Seam on Board", "canonical": "rgba(176, 133, 77, 0.18)" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The close's headline only." },
+      "headline": { "displayName": "Headline", "purpose": "The hero's two vinyl lines across the full width." },
+      "title": { "displayName": "Wall Title", "purpose": "One per wall, spanning all panels." },
+      "subtitle": { "displayName": "Subtitle", "purpose": "Concept lines and system node names." },
+      "plaque": { "displayName": "Plaque", "purpose": "The action plaque's lettering." },
+      "body-lead": { "displayName": "Body Lead", "purpose": "The close sentence and the hero sentence." },
+      "body": { "displayName": "Body", "purpose": "Short sentences under a heading, max 34ch." },
+      "label": { "displayName": "Label", "purpose": "Fascia nav, monitor button, footer." }
+    },
+    "shadows": [
+      { "name": "monitor-drop", "value": "0 22px 40px -24px rgba(20, 12, 0, 0.75)", "purpose": "Under every monitor bezel, nowhere else." }
+    ],
+    "motion": [
+      { "name": "snap", "value": "160ms ease-out", "purpose": "Colour and opacity changes on hover and state." },
+      { "name": "ease-panel", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Panel swaps: plaque dash (200ms), sentence fade-up (320ms), monitor wipe (360ms)." },
+      { "name": "progress", "value": "260ms linear", "purpose": "The concept reel's progress fill." }
+    ],
+    "breakpoints": [
+      { "name": "three-panels", "value": "1200px" },
+      { "name": "one-panel", "value": "900px" }
+    ],
+    "textures": [
+      { "name": "grain", "value": "var(--grain)", "purpose": "Two-layer SVG fractal-noise sanding on every gold surface; never on black." }
+    ]
+  },
+  "components": [
+    {
+      "name": "Dark Plaque",
+      "kind": "button",
+      "refersTo": "plaque",
+      "description": "The one action on a gold wall.",
+      "html": "<a class=\"ds-plaque\" href=\"#\">Get in touch</a>",
+      "css": ".ds-plaque { display: inline-flex; align-items: center; gap: 14px; white-space: nowrap; background: #17120a; color: #d6b27a; font: 800 22px/1 \"Big Shoulders Display\", \"Archivo Narrow\", sans-serif; text-transform: uppercase; letter-spacing: 0.04em; text-decoration: none; padding: 17px 18px; border-radius: 0; transition: background-color 160ms ease-out, color 160ms ease-out; } .ds-plaque::after { content: \"\"; width: 22px; height: 2px; background: currentColor; transition: width 200ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-plaque:hover { background: #000; } .ds-plaque:hover::after { width: 34px; } .ds-plaque:focus-visible { outline: 3px solid #17120a; outline-offset: 3px; }"
+    },
+    {
+      "name": "Gold Plaque",
+      "kind": "button",
+      "refersTo": "plaque-gold",
+      "description": "The action on a black wall; carries the contact address.",
+      "html": "<a class=\"ds-plaque-gold\" href=\"#\">name@example.com</a>",
+      "css": ".ds-plaque-gold { display: inline-flex; align-items: center; gap: 14px; white-space: nowrap; background: #b0854d; color: #17120a; font: 800 22px/1 \"Big Shoulders Display\", \"Archivo Narrow\", sans-serif; letter-spacing: 0.01em; text-decoration: none; padding: 17px 18px; border-radius: 0; transition: background-color 160ms ease-out; } .ds-plaque-gold::after { content: \"\"; width: 22px; height: 2px; background: currentColor; transition: width 200ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-plaque-gold:hover { background: #d6b27a; } .ds-plaque-gold:hover::after { width: 34px; } .ds-plaque-gold:focus-visible { outline: 3px solid #d6b27a; outline-offset: 3px; }"
+    },
+    {
+      "name": "Fascia",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "The stand's black header board with wordmark and three nav words.",
+      "html": "<header class=\"ds-fascia\"><span></span><strong class=\"ds-fascia-mark\">TACTVIEW</strong><nav class=\"ds-fascia-nav\"><a href=\"#\">The engine</a><a href=\"#\">The system</a><a href=\"#\">Contact</a></nav></header>",
+      "css": ".ds-fascia { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; height: 112px; padding: 0 32px; background: #0d0c0a; border-bottom: 6px solid #000; } .ds-fascia-mark { color: #b0854d; font: 900 64px/1 \"Big Shoulders Display\", sans-serif; } .ds-fascia-nav { justify-self: end; display: flex; gap: 32px; } .ds-fascia-nav a { color: #ebe3d2; text-decoration: none; font: 600 15px/1 Archivo, sans-serif; padding: 8px 0; border-bottom: 2px solid transparent; transition: color 160ms ease-out, border-color 160ms ease-out; } .ds-fascia-nav a:hover { color: #d6b27a; border-bottom-color: #d6b27a; } .ds-fascia-nav a:focus-visible { outline: 3px solid #d6b27a; outline-offset: 3px; }"
+    },
+    {
+      "name": "Monitor",
+      "kind": "card",
+      "refersTo": "monitor",
+      "description": "A flush black bezel around a 2:1 film, with the one shadow in the system.",
+      "html": "<figure class=\"ds-monitor\"><div class=\"ds-monitor-screen\"></div><button class=\"ds-monitor-full\">Full screen</button></figure>",
+      "css": ".ds-monitor { position: relative; margin: 0; background: #000; padding: 8px; box-shadow: 0 22px 40px -24px rgba(20, 12, 0, 0.75); } .ds-monitor-screen { aspect-ratio: 2 / 1; background: #1f1d19; } .ds-monitor-full { position: absolute; right: 8px; bottom: 8px; padding: 8px 12px; border: 0; background: rgba(0, 0, 0, 0.72); color: #ebe3d2; font: 600 13px/1 Archivo, sans-serif; opacity: 0; transition: opacity 160ms ease-out; } .ds-monitor:hover .ds-monitor-full, .ds-monitor-full:focus-visible { opacity: 1; }"
+    },
+    {
+      "name": "Concept Reel Line",
+      "kind": "custom",
+      "refersTo": "concept-line",
+      "description": "One line of the engine wall's self-advancing concept list; the playing line is cream and shows its sentence.",
+      "html": "<ol class=\"ds-reel\"><li><button class=\"ds-reel-line\" aria-current=\"true\">One plan for the whole team</button><p class=\"ds-reel-sentence\">Who does what, in which order, by which route.</p></li><li><button class=\"ds-reel-line\">Stops and asks</button></li></ol><div class=\"ds-reel-progress\"><span></span></div>",
+      "css": ".ds-reel { list-style: none; margin: 0; padding: 24px; background: #0d0c0a; } .ds-reel li { border-top: 1px solid rgba(176, 133, 77, 0.18); padding: 16px 0; } .ds-reel li:last-child { border-bottom: 1px solid rgba(176, 133, 77, 0.18); } .ds-reel-line { display: block; padding: 0; border: 0; background: none; text-align: left; font: 800 30px/0.95 \"Big Shoulders Display\", sans-serif; text-transform: uppercase; color: #7a6743; cursor: pointer; transition: color 160ms ease-out; } .ds-reel-line:hover { color: #d6b27a; } .ds-reel-line[aria-current=\"true\"] { color: #ebe3d2; } .ds-reel-line:focus-visible { outline: 3px solid #d6b27a; outline-offset: 3px; } .ds-reel-sentence { margin: 0; padding-top: 10px; max-width: 34ch; color: #ebe3d2; font: 400 16px/1.45 Archivo, sans-serif; } .ds-reel-progress { height: 4px; background: rgba(176, 133, 77, 0.18); } .ds-reel-progress span { display: block; height: 100%; width: 40%; background: #b0854d; }"
+    },
+    {
+      "name": "Diagram Engine Node",
+      "kind": "custom",
+      "refersTo": "diagram-engine",
+      "description": "The ink block at the centre of the system diagram, joined to its nodes by 1px ink connectors.",
+      "html": "<div class=\"ds-diagram\"><span class=\"ds-diagram-node\">The operator's screen</span><span class=\"ds-diagram-link\"></span><span class=\"ds-diagram-engine\">The engine</span></div>",
+      "css": ".ds-diagram { display: flex; align-items: center; gap: 0; padding: 32px; background: #b0854d; color: #17120a; } .ds-diagram-node { font: 900 30px/1.1 \"Big Shoulders Display\", sans-serif; text-transform: uppercase; } .ds-diagram-link { width: 56px; border-top: 1px solid #17120a; margin: 0 12px; } .ds-diagram-engine { background: #17120a; color: #d6b27a; padding: 14px 22px; font: 900 30px/1.1 \"Big Shoulders Display\", sans-serif; text-transform: uppercase; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Expo Stand",
+    "overview": "The page is the company's stand in an exhibition hall: a black fascia board carrying the textured gold wordmark, then walls of sanded gold and matte black, each divided into whole panels by hairline seams. The operator's screen is mounted flush in the wall as a plain black bezel. Everything is meant to read from across a hall first and up close second, so hierarchy comes from size, case and the seams alone, never from boxes.\n\nStructure is the only ornament. The seams, the bezels and the one-weight lines of the system diagram are the decoration; there are no cards, no rounding, no icons and no surface effects beyond a monitor's soft drop and the gold's grain. Gold walls carry near-black cut-vinyl capitals; black walls carry gold capitals. Sentences are short and set in a plain grotesque.\n\nMotion behaves like a panel being swapped: short ease-out snaps on state change, a wipe when a monitor changes film, and nothing that floats in on scroll.",
+    "keyCharacteristics": [
+      "Six-panel wall module that recomposes by whole panels (6, 3, 1).",
+      "Two wall materials only: grained gold and matte black, alternating down the page, bounded by heavy black board edges.",
+      "Heavy condensed uppercase display type as cut vinyl; Archivo for every sentence.",
+      "Monitors as flush black bezels; the operator's screen is the picture.",
+      "One dark plaque per wall for the action."
+    ],
+    "rules": [
+      { "name": "The Two Materials Rule", "body": "A wall is gold or black, edge to edge. No third surface, no tinted panel, no gradient; contrast between sections comes from switching material.", "section": "colors" },
+      { "name": "The Grain Belongs to Gold Rule", "body": "Every gold surface (wall or plaque) carries the grain texture; black never does.", "section": "colors" },
+      { "name": "The Size, Case and Seam Rule", "body": "Hierarchy is made by size, uppercase display and position on the panel grid. No boxes, badges or coloured labels to mark importance.", "section": "typography" },
+      { "name": "The Vinyl Contrast Rule", "body": "On gold, display type is ink; on black, display type is gold. Cream is for sentences on black only.", "section": "typography" },
+      { "name": "The Whole Panel Rule", "body": "Every element starts and ends on a seam. Nothing spans a fractional panel, and the layout never breaks the module to fit content.", "section": "layout" },
+      { "name": "The One Drop Rule", "body": "Only monitors cast a shadow. Plaques, the diagram's engine block and text sit flat on the wall.", "section": "elevation" },
+      { "name": "The Ligne-Claire Rule", "body": "Every drawn line in content (seams, list rules, diagram) is 1px. Do not add a heavier line to emphasise something; use size or material instead.", "section": "shapes" }
+    ],
+    "dos": [
+      "Do build every section as a full-width gold or black wall on the panel grid, with the seams visible.",
+      "Do span whole panels and recompose 6, 3, 1 at 1200px and 900px.",
+      "Do set headings as heavy uppercase Big Shoulders Display: ink on gold, gold on black.",
+      "Do keep sentences in Archivo at 16 to 22px and under 34ch beside a monitor.",
+      "Do show product films in a flush black bezel with the monitor drop.",
+      "Do keep one plaque per wall; dark on gold, gold on black.",
+      "Do animate state changes as short ease-out snaps (160 to 360ms) and disable them under reduced motion."
+    ],
+    "donts": [
+      "Don't round any corner.",
+      "Don't put content in cards, outlined boxes or tinted panels; the wall and its seams are the container.",
+      "Don't add icons or glyphs; the plaque's dash is a drawn line.",
+      "Don't cast a shadow from anything but a monitor.",
+      "Don't draw content lines heavier than 1px; heavy black rules are only the board edges.",
+      "Don't reveal content on scroll or float elements in.",
+      "Don't use unlit gold for sentences or small text; it is for display-size inactive states only."
+    ]
+  }
+}

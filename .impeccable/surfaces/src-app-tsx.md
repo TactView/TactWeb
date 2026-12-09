@@ -21,7 +21,7 @@ OWN-WORLD: Black fascia board carrying the textured gold wordmark; walls of sand
 
 STORY: A visitor sees the operator's screen at work and one line: say what is wanted, the engine plans it. Then the engine wall plays its five concepts by itself (plan for the whole team, choose how a plan is judged, plan again, keep working without a link, stop and ask). Then the system wall: the operator's screen, the integration (vehicles, other systems and your software plugging in), the simulator as one narrow panel. Then a black close with the address.
 
-FIRST VIEWPORT: Fascia (about 130px): emblem left, wordmark centred, three nav words right. Gold wall below: the headline in two vinyl lines across the full width; under it the monitor spanning five of six panels playing the main film; the sixth panel holds the sentence and the dark "Get in touch" plaque, both inside 900px.
+FIRST VIEWPORT: Fascia (about 130px): emblem left, wordmark centred, three nav words right. Gold wall below: the headline in two vinyl lines over the left panels at about 7vw, as in the picked sketch, panel six held for the sentence; under it the monitor spanning five of six panels playing the main film; the sixth panel holds the sentence and the dark "Get in touch" plaque, both inside 900px.
 
 FORM: Exhibition stand wall graphics, position 4 of my ordered list (assigned by the roll); seed:bbec6e20792ed7e3. Signature interaction: the engine wall's monitor plays one film per concept and advances by itself, the lit vinyl line and a progress rule following; a visitor can pick any line. Motion grammar: changes snap like a panel being swapped, with a short ease-out; nothing floats in on scroll.
 

@@ -9,7 +9,7 @@ export default {
       },
       colors: {
         board: '#0d0c0a',
-        gold: '#b98a2e',
+        gold: '#b0854d',
         ink: '#17120a',
         cream: '#ebe3d2',
       },
