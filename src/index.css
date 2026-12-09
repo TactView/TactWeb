@@ -33,18 +33,18 @@
 
 :root {
   --board: #0d0c0a;
-  --gold: #b98a2e;
-  --gold-light: #d9b56a;
+  --gold: #b0854d;
+  --gold-light: #d6b27a;
   --gold-dim: #7a6743;
   --ink: #17120a;
   --cream: #ebe3d2;
-  --seam-on-gold: rgba(58, 38, 6, 0.3);
-  --seam-on-board: rgba(185, 138, 46, 0.16);
+  --seam-on-gold: rgba(48, 32, 8, 0.32);
+  --seam-on-board: rgba(176, 133, 77, 0.18);
   --wall-inset: clamp(20px, 3.4vw, 48px);
   --panel-count: 6;
   --display: "Big Shoulders Display", "Archivo Narrow", sans-serif;
   --text: "Archivo", sans-serif;
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.2 0 0 0 0 0.13 0 0 0 0 0.02 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.16 0 0 0 0 0.1 0 0 0 0 0.03 2.6 0 0 0 -1.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23d)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='l'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.93 0 0 0 0 0.82 0 0 0 0 0.6 0 2.4 0 0 -1.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23l)'/%3E%3C/svg%3E");
 }
 
 html {
@@ -197,6 +197,12 @@ body {
   opacity: 1;
 }
 
+@media (hover: none) {
+  .monitor-fullscreen {
+    opacity: 1;
+  }
+}
+
 /* The plaque: the stand's one action */
 
 .plaque {
@@ -254,7 +260,7 @@ body {
 
 .hero-headline {
   grid-column: 1 / -1;
-  font: 900 clamp(48px, 5.6vw, 88px)/0.86 var(--display);
+  font: 900 clamp(48px, 7vw, 108px)/0.86 var(--display);
   text-transform: uppercase;
   letter-spacing: -0.005em;
   padding-bottom: clamp(18px, 1.8vw, 26px);
@@ -369,48 +375,97 @@ body {
   align-items: start;
 }
 
-.system article {
-  padding-right: clamp(20px, 2.2vw, 32px);
-}
-
-.system h3 {
-  font: 900 clamp(30px, 2.8vw, 42px)/0.92 var(--display);
+.system h3,
+.system dt {
+  font: 900 clamp(26px, 2.4vw, 36px)/40px var(--display);
   text-transform: uppercase;
-  padding-bottom: 12px;
 }
 
 .system p,
 .system dd {
   font: 500 16px/1.45 var(--text);
-  max-width: 38ch;
+  max-width: 34ch;
+  padding-top: 6px;
 }
 
-.system-operator {
-  grid-column: 1 / span 3;
+/* The diagram: what plugs into the engine, drawn at the seam weight */
+
+.diagram {
+  --link-gap: clamp(48px, 5vw, 80px);
+  grid-column: 1 / span 5;
+  display: grid;
+  grid-template-columns: 1.3fr auto 1.5fr;
+  column-gap: var(--link-gap);
+  align-items: center;
+  padding-right: clamp(20px, 2.2vw, 32px);
 }
 
-.system-operator h3 {
-  padding-top: 24px;
+.diagram-node {
+  position: relative;
 }
 
-.system-integration {
-  grid-column: 4 / span 2;
-  padding-left: clamp(16px, 1.7vw, 24px);
+.diagram-operator {
+  justify-self: end;
+  text-align: right;
 }
 
-.system-integration dl {
-  border-top: 2px solid var(--ink);
+.diagram-engine {
+  background: var(--ink);
+  color: var(--gold-light);
+  padding: 14px 22px;
 }
 
-.system-integration dt {
-  font: 800 22px/1 var(--display);
-  text-transform: uppercase;
-  padding-top: 16px;
+.diagram-engine::before,
+.diagram-engine::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: var(--link-gap);
+  border-top: 1px solid var(--ink);
 }
 
-.system-integration dd {
-  padding: 6px 0 16px;
-  border-bottom: 1px solid var(--seam-on-gold);
+.diagram-engine::before {
+  right: 100%;
+  width: calc(var(--link-gap) - 12px);
+}
+
+.diagram-engine::after {
+  left: 100%;
+  width: calc(var(--link-gap) / 2);
+}
+
+.diagram-ends {
+  display: grid;
+  row-gap: 28px;
+}
+
+.diagram-ends .diagram-node::before,
+.diagram-ends .diagram-node::after {
+  content: "";
+  position: absolute;
+  right: calc(100% + var(--link-gap) / 2 - 1px);
+}
+
+.diagram-ends .diagram-node::before {
+  top: 20px;
+  width: calc(var(--link-gap) / 2 - 10px);
+  transform: translateX(100%);
+  border-top: 1px solid var(--ink);
+}
+
+.diagram-ends .diagram-node::after {
+  border-left: 1px solid var(--ink);
+  top: 20px;
+  bottom: -48px;
+}
+
+.diagram-ends .diagram-node:last-child::after {
+  display: none;
+}
+
+.diagram-operator p {
+  max-width: 30ch;
+  margin-left: auto;
 }
 
 .system-simulator {
@@ -459,7 +514,51 @@ body {
   height: 34px;
 }
 
-/* Phones and narrow windows: the wall recomposes in two whole panels */
+/* Narrow desktops: the wall recomposes in three whole panels */
+
+@media (max-width: 1200px) {
+  :root {
+    --panel-count: 3;
+  }
+
+  .hero-screen,
+  .hero-side,
+  .diagram,
+  .close-sentence,
+  .close .plaque {
+    grid-column: 1 / -1;
+  }
+
+  .hero-side {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 0 0;
+  }
+
+  .hero-side p {
+    max-width: 52ch;
+  }
+
+  .engine-concepts {
+    grid-column: 1;
+  }
+
+  .engine-screen {
+    grid-column: 2 / span 2;
+  }
+
+  .system-simulator {
+    grid-column: 1;
+    padding: 48px 0 0;
+  }
+
+  .close .plaque {
+    justify-self: start;
+  }
+}
+
+/* Phones: one panel; the diagram runs down one line */
 
 @media (max-width: 900px) {
   :root {
@@ -492,20 +591,14 @@ body {
     font-size: clamp(34px, 10.4vw, 80px);
   }
 
-  .hero-screen,
-  .hero-side,
-  .engine-concepts,
-  .engine-screen,
-  .system-operator,
-  .system-integration,
-  .system-simulator,
-  .close-sentence,
-  .close .plaque {
-    grid-column: 1 / -1;
+  .hero-side {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
-  .hero-side {
-    padding: 24px 0 0;
+  .engine-concepts,
+  .engine-screen {
+    grid-column: 1 / -1;
   }
 
   .engine-screen {
@@ -518,14 +611,49 @@ body {
     padding-right: 0;
   }
 
-  .system-integration,
-  .system-simulator {
-    padding-left: 0;
-    padding-top: 40px;
+  .diagram {
+    grid-template-columns: 1fr;
+    row-gap: 28px;
+    padding: 0 0 0 24px;
+    border-left: 1px solid var(--ink);
+  }
+
+  .diagram-operator {
+    justify-self: start;
+    text-align: left;
+  }
+
+  .diagram-operator p {
+    margin-left: 0;
+  }
+
+  .diagram-engine {
+    justify-self: start;
+  }
+
+  .diagram-engine::after,
+  .diagram-ends .diagram-node::after {
+    display: none;
+  }
+
+  .diagram-node::before,
+  .diagram-ends .diagram-node::before,
+  .diagram-engine::before {
+    content: "";
+    position: absolute;
+    top: 20px;
+    right: auto;
+    left: -24px;
+    width: 18px;
+    transform: none;
+    border-top: 1px solid var(--ink);
+  }
+
+  .diagram-engine::before {
+    top: 50%;
   }
 
   .close .plaque {
-    justify-self: start;
     font-size: clamp(17px, 5vw, 24px);
     max-width: 100%;
   }

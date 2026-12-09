@@ -61,6 +61,13 @@ const concepts: Concept[] = [
 const prefersReducedMotion = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+const enterFullscreen = (
+  video: HTMLVideoElement & { webkitEnterFullscreen?: () => void },
+) =>
+  video.requestFullscreen
+    ? video.requestFullscreen()
+    : video.webkitEnterFullscreen?.();
+
 function Monitor({
   film,
   poster,
@@ -96,11 +103,12 @@ function Monitor({
         loop={!videoRef}
         playsInline
         preload="metadata"
+        controls={prefersReducedMotion()}
         aria-label={label}
       />
       <button
         className="monitor-fullscreen"
-        onClick={() => video.current!.requestFullscreen()}
+        onClick={() => enterFullscreen(video.current!)}
       >
         Full screen
       </button>
@@ -234,31 +242,35 @@ function App() {
         <section id="system" className="wall wall-gold">
           <div className="panels system">
             <h2 className="wall-title">The system</h2>
-            <article className="system-operator">
-              <Monitor
-                film="/assets/integrate.mp4"
-                poster="/assets/posters/integrate.jpg"
-                label="The operator's screen"
-              />
-              <h3>The operator's screen</h3>
-              <p>
-                A map at the centre. Set the mission, watch the plan, answer what
-                the engine asks.
-              </p>
-            </article>
-            <article className="system-integration">
-              <h3>Integration</h3>
-              <dl>
-                <dt>Your vehicles</dt>
-                <dd>
-                  Connect through a small contract and keep their own autonomy.
-                </dd>
-                <dt>Your sources</dt>
-                <dd>Enemy reports from your own systems feed the plan.</dd>
-                <dt>Your software</dt>
-                <dd>Does what an operator does, through the same API.</dd>
+            <div className="diagram">
+              <div className="diagram-node diagram-operator">
+                <h3>The operator's screen</h3>
+                <p>
+                  A map at the centre. Set the mission, watch the plan, answer
+                  what the engine asks.
+                </p>
+              </div>
+              <div className="diagram-node diagram-engine">
+                <h3>The engine</h3>
+              </div>
+              <dl className="diagram-ends">
+                <div className="diagram-node">
+                  <dt>Your vehicles</dt>
+                  <dd>
+                    Connect through a small contract and keep their own
+                    autonomy.
+                  </dd>
+                </div>
+                <div className="diagram-node">
+                  <dt>Your sources</dt>
+                  <dd>Enemy reports from your own systems feed the plan.</dd>
+                </div>
+                <div className="diagram-node">
+                  <dt>Your software</dt>
+                  <dd>Does what an operator does, through the same API.</dd>
+                </div>
               </dl>
-            </article>
+            </div>
             <article className="system-simulator">
               <h3>The simulator</h3>
               <p>
