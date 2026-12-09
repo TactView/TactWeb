@@ -35,7 +35,7 @@
   --board: #0d0c0a;
   --gold: #b98a2e;
   --gold-light: #d9b56a;
-  --gold-dim: #8a7448;
+  --gold-dim: #7a6743;
   --ink: #17120a;
   --cream: #ebe3d2;
   --seam-on-gold: rgba(58, 38, 6, 0.3);
@@ -203,14 +203,15 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
-  gap: 18px;
+  gap: 14px;
+  white-space: nowrap;
   background: var(--ink);
   color: var(--gold-light);
   font: 800 22px/1 var(--display);
   text-transform: uppercase;
   letter-spacing: 0.04em;
   text-decoration: none;
-  padding: 18px 20px;
+  padding: 17px 18px;
   transition:
     background-color 160ms ease-out,
     color 160ms ease-out;
@@ -272,6 +273,10 @@ body {
   padding: 4px 0 0 clamp(16px, 1.7vw, 24px);
 }
 
+.hero-side .plaque {
+  font-size: clamp(18px, 1.5vw, 22px);
+}
+
 .hero-side p {
   font: 500 17px/1.45 var(--text);
 }
@@ -311,7 +316,7 @@ body {
 }
 
 .engine-concept[aria-current="true"] {
-  color: var(--gold);
+  color: var(--cream);
 }
 
 .engine-sentence {
@@ -445,7 +450,7 @@ body {
   gap: 14px;
   padding: 22px var(--wall-inset) 28px;
   border-top: 6px solid #000;
-  color: var(--gold-dim);
+  color: var(--gold);
   font: 500 14px/1 var(--text);
 }
 
