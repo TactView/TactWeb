@@ -25,12 +25,11 @@ export default defineConfig({
       output: {
         manualChunks: {
           vendor: ["react", "react-dom"],
-          icons: ["lucide-react"],
         },
       },
     },
   },
   optimizeDeps: {
-    include: ["react", "react-dom", "lucide-react"],
+    include: ["react", "react-dom"],
   },
 });

@@ -1,30 +1,540 @@
-@import '@fontsource/montserrat';
+@font-face {
+  font-family: "Big Shoulders Display";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/big-shoulders-display-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Big Shoulders Display";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/big-shoulders-display-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Archivo";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/archivo-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Archivo";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/archivo-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --board: #0d0c0a;
+  --gold: #b98a2e;
+  --gold-light: #d9b56a;
+  --gold-dim: #8a7448;
+  --ink: #17120a;
+  --cream: #ebe3d2;
+  --seam-on-gold: rgba(58, 38, 6, 0.3);
+  --seam-on-board: rgba(185, 138, 46, 0.16);
+  --wall-inset: clamp(20px, 3.4vw, 48px);
+  --panel-count: 6;
+  --display: "Big Shoulders Display", "Archivo Narrow", sans-serif;
+  --text: "Archivo", sans-serif;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.2 0 0 0 0 0.13 0 0 0 0 0.02 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-color: var(--gold-dim) var(--board);
+  background: var(--board);
+}
+
 body {
-  font-family: 'Montserrat', sans-serif;
-  background-color: #121212;
-  color: white;
+  font-family: var(--text);
+  background: var(--board);
+  color: var(--cream);
+  -webkit-font-smoothing: antialiased;
 }
 
-.golden-gradient {
-  background: linear-gradient(45deg, #8B6914, #B8860B);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+::selection {
+  background: var(--gold);
+  color: var(--ink);
 }
 
-.nav-item {
-  @apply px-4 py-2 rounded-lg transition-all duration-300;
+:focus-visible {
+  outline: 3px solid var(--gold-light);
+  outline-offset: 3px;
 }
 
-.nav-item:hover {
-  @apply text-tactview-gold;
+.wall-gold :focus-visible {
+  outline-color: var(--ink);
 }
 
-.product-card {
-  @apply bg-[#1E1E1E] p-6 rounded-lg hover:bg-[#252525] transition-all duration-300;
+/* Fascia: the stand's black header board */
+
+.fascia {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+  height: 112px;
+  padding: 0 var(--wall-inset);
+  background: var(--board);
+  border-bottom: 6px solid #000;
+}
+
+.fascia-emblem {
+  height: 58px;
+  width: 58px;
+}
+
+.fascia-wordmark img {
+  height: 76px;
+  width: auto;
+}
+
+.fascia-nav {
+  justify-self: end;
+  display: flex;
+  gap: clamp(20px, 2.6vw, 40px);
+}
+
+.fascia-nav a {
+  color: var(--cream);
+  text-decoration: none;
+  font: 600 15px/1 var(--text);
+  padding: 8px 0;
+  border-bottom: 2px solid transparent;
+  transition:
+    color 160ms ease-out,
+    border-color 160ms ease-out;
+}
+
+.fascia-nav a:hover {
+  color: var(--gold-light);
+  border-bottom-color: var(--gold-light);
+}
+
+/* Walls and their panel seams */
+
+.wall {
+  padding: 0 var(--wall-inset);
+}
+
+.wall-gold {
+  background-color: var(--gold);
+  background-image: var(--grain);
+  color: var(--ink);
+}
+
+.wall-black {
+  background-color: var(--board);
+  color: var(--cream);
+}
+
+.panels {
+  display: grid;
+  grid-template-columns: repeat(var(--panel-count), minmax(0, 1fr));
+  background-image: linear-gradient(to right, var(--seam) 0 1px, transparent 1px);
+  background-size: calc(100% / var(--panel-count)) 100%;
+  box-shadow: inset -1px 0 0 var(--seam);
+}
+
+.wall-gold .panels {
+  --seam: var(--seam-on-gold);
+}
+
+.wall-black .panels {
+  --seam: var(--seam-on-board);
+}
+
+.wall-title {
+  grid-column: 1 / -1;
+  font: 900 clamp(52px, 6.2vw, 96px)/0.86 var(--display);
+  text-transform: uppercase;
+  padding: clamp(56px, 7vw, 104px) 0 clamp(28px, 3vw, 44px);
+}
+
+.wall-black .wall-title {
+  color: var(--gold);
+}
+
+/* Monitors: flush black bezels in the wall */
+
+.monitor {
+  position: relative;
+  background: #000;
+  padding: clamp(6px, 0.7vw, 10px);
+  box-shadow: 0 22px 40px -24px rgba(20, 12, 0, 0.75);
+}
+
+.monitor video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+  background: #000;
+}
+
+.monitor-fullscreen {
+  position: absolute;
+  right: clamp(6px, 0.7vw, 10px);
+  bottom: clamp(6px, 0.7vw, 10px);
+  padding: 8px 12px;
+  background: rgba(0, 0, 0, 0.72);
+  color: var(--cream);
+  font: 600 13px/1 var(--text);
+  opacity: 0;
+  transition: opacity 160ms ease-out;
+}
+
+.monitor:hover .monitor-fullscreen,
+.monitor-fullscreen:focus-visible {
+  opacity: 1;
+}
+
+/* The plaque: the stand's one action */
+
+.plaque {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  background: var(--ink);
+  color: var(--gold-light);
+  font: 800 22px/1 var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  padding: 18px 20px;
+  transition:
+    background-color 160ms ease-out,
+    color 160ms ease-out;
+}
+
+.plaque::after {
+  content: "";
+  flex: none;
+  width: 22px;
+  height: 2px;
+  background: currentColor;
+  transition: width 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.plaque:hover {
+  background: #000;
+}
+
+.plaque:hover::after {
+  width: 34px;
+}
+
+.plaque-gold {
+  background-color: var(--gold);
+  background-image: var(--grain);
+  color: var(--ink);
+  text-transform: none;
+  letter-spacing: 0.01em;
+}
+
+.plaque-gold:hover {
+  background-color: var(--gold-light);
+}
+
+/* Hero wall */
+
+.hero {
+  padding: clamp(20px, 1.4vw, 24px) 0 clamp(48px, 5vw, 72px);
+}
+
+.hero-headline {
+  grid-column: 1 / -1;
+  font: 900 clamp(48px, 5.6vw, 88px)/0.86 var(--display);
+  text-transform: uppercase;
+  letter-spacing: -0.005em;
+  padding-bottom: clamp(18px, 1.8vw, 26px);
+}
+
+.hero-screen {
+  grid-column: 1 / span 5;
+}
+
+.hero-side {
+  grid-column: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 4px 0 0 clamp(16px, 1.7vw, 24px);
+}
+
+.hero-side p {
+  font: 500 17px/1.45 var(--text);
+}
+
+/* Engine wall */
+
+.engine {
+  padding-bottom: clamp(64px, 7vw, 112px);
+}
+
+.engine-concepts {
+  grid-column: 1 / span 2;
+  list-style: none;
+  padding-right: clamp(20px, 2.2vw, 32px);
+}
+
+.engine-concepts li {
+  border-top: 1px solid var(--seam-on-board);
+  padding: 16px 0;
+}
+
+.engine-concepts li:last-child {
+  border-bottom: 1px solid var(--seam-on-board);
+}
+
+.engine-concept {
+  display: block;
+  text-align: left;
+  font: 800 clamp(26px, 2.3vw, 34px)/0.95 var(--display);
+  text-transform: uppercase;
+  color: var(--gold-dim);
+  transition: color 160ms ease-out;
+}
+
+.engine-concept:hover {
+  color: var(--gold-light);
+}
+
+.engine-concept[aria-current="true"] {
+  color: var(--gold);
+}
+
+.engine-sentence {
+  font: 400 16px/1.45 var(--text);
+  color: var(--cream);
+  max-width: 34ch;
+  padding-top: 10px;
+  animation: panel-in 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.engine-screen {
+  grid-column: 3 / span 4;
+}
+
+.engine-screen .monitor video {
+  animation: screen-swap 360ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.engine-progress {
+  height: 4px;
+  margin-top: 14px;
+  background: var(--seam-on-board);
+}
+
+.engine-progress span {
+  display: block;
+  height: 100%;
+  background: var(--gold);
+  transform-origin: left;
+  transition: transform 260ms linear;
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@keyframes screen-swap {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+
+/* System wall */
+
+.system {
+  padding-bottom: clamp(64px, 7vw, 112px);
+  align-items: start;
+}
+
+.system article {
+  padding-right: clamp(20px, 2.2vw, 32px);
+}
+
+.system h3 {
+  font: 900 clamp(30px, 2.8vw, 42px)/0.92 var(--display);
+  text-transform: uppercase;
+  padding-bottom: 12px;
+}
+
+.system p,
+.system dd {
+  font: 500 16px/1.45 var(--text);
+  max-width: 38ch;
+}
+
+.system-operator {
+  grid-column: 1 / span 3;
+}
+
+.system-operator h3 {
+  padding-top: 24px;
+}
+
+.system-integration {
+  grid-column: 4 / span 2;
+  padding-left: clamp(16px, 1.7vw, 24px);
+}
+
+.system-integration dl {
+  border-top: 2px solid var(--ink);
+}
+
+.system-integration dt {
+  font: 800 22px/1 var(--display);
+  text-transform: uppercase;
+  padding-top: 16px;
+}
+
+.system-integration dd {
+  padding: 6px 0 16px;
+  border-bottom: 1px solid var(--seam-on-gold);
+}
+
+.system-simulator {
+  grid-column: 6;
+  padding-left: clamp(16px, 1.7vw, 24px);
+}
+
+/* Close */
+
+.close {
+  padding: clamp(72px, 8vw, 128px) 0 clamp(72px, 8vw, 120px);
+  row-gap: 28px;
+  align-items: end;
+}
+
+.close-headline {
+  grid-column: 1 / -1;
+  font: 900 clamp(64px, 11vw, 168px)/0.82 var(--display);
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.close-sentence {
+  grid-column: 1 / span 3;
+  font: 400 clamp(18px, 1.5vw, 22px)/1.4 var(--text);
+}
+
+.close .plaque {
+  grid-column: 4 / span 3;
+  justify-self: end;
+  font-size: clamp(20px, 2vw, 30px);
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 22px var(--wall-inset) 28px;
+  border-top: 6px solid #000;
+  color: var(--gold-dim);
+  font: 500 14px/1 var(--text);
+}
+
+.footer img {
+  width: 34px;
+  height: 34px;
+}
+
+/* Phones and narrow windows: the wall recomposes in two whole panels */
+
+@media (max-width: 900px) {
+  :root {
+    --panel-count: 1;
+  }
+
+  .fascia {
+    grid-template-columns: 1fr;
+    height: auto;
+    justify-items: center;
+    gap: 14px;
+    padding-top: 22px;
+    padding-bottom: 16px;
+  }
+
+  .fascia-emblem {
+    display: none;
+  }
+
+  .fascia-wordmark img {
+    height: auto;
+    width: min(72vw, 360px);
+  }
+
+  .fascia-nav {
+    justify-self: center;
+  }
+
+  .hero-headline {
+    font-size: clamp(34px, 10.4vw, 80px);
+  }
+
+  .hero-screen,
+  .hero-side,
+  .engine-concepts,
+  .engine-screen,
+  .system-operator,
+  .system-integration,
+  .system-simulator,
+  .close-sentence,
+  .close .plaque {
+    grid-column: 1 / -1;
+  }
+
+  .hero-side {
+    padding: 24px 0 0;
+  }
+
+  .engine-screen {
+    grid-row: 2;
+    padding-bottom: 28px;
+  }
+
+  .engine-concepts {
+    grid-row: 3;
+    padding-right: 0;
+  }
+
+  .system-integration,
+  .system-simulator {
+    padding-left: 0;
+    padding-top: 40px;
+  }
+
+  .close .plaque {
+    justify-self: start;
+    font-size: clamp(17px, 5vw, 24px);
+    max-width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

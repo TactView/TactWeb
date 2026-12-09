@@ -4,12 +4,14 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        montserrat: ['Montserrat', 'sans-serif'],
+        display: ['"Big Shoulders Display"', 'sans-serif'],
+        text: ['Archivo', 'sans-serif'],
       },
       colors: {
-        'tactview-gold': '#B8860B',
-        'tactview-dark': '#121212',
-        'tactview-gray': '#1E1E1E',
+        board: '#0d0c0a',
+        gold: '#b98a2e',
+        ink: '#17120a',
+        cream: '#ebe3d2',
       },
     },
   },
