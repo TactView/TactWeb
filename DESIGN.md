@@ -190,7 +190,7 @@ Flat. The walls are surfaces in one plane; the gold wall's top light is ambient,
 - **Monitor drop** (`box-shadow: 0 calc(22 * var(--unit)) calc(40 * var(--unit)) calc(-24 * var(--unit)) rgba(20, 12, 0, 0.75)`): under every monitor bezel, nowhere else.
 
 ### Named Rules
-**The One Drop Rule.** Only monitors cast a shadow. Plaques, the diagram's engine block and text sit flat on the wall.
+**The One Drop Rule.** Only monitors cast a shadow. Plaques, the diagram's engine block and text sit flat on the wall. On the black wall a drop cannot be seen, so a monitor there is edged instead with a 1-unit line of unlit gold, which keeps a dark film reading as a screen.
 
 ## Shapes
 
