@@ -308,19 +308,46 @@ body {
   padding-right: clamp(calc(20 * var(--unit)), 2.2vw, calc(32 * var(--unit)));
 }
 
-.engine-concepts li {
-  border-top: calc(1 * var(--unit)) solid var(--seam-on-board);
-  padding: calc(16 * var(--unit)) 0;
+.engine-concepts ol {
+  list-style: none;
+  padding-bottom: calc(14 * var(--unit));
 }
 
-.engine-concepts li:last-child {
+.engine-concepts li {
+  padding: calc(7 * var(--unit)) 0;
+}
+
+.engine-group {
+  border-top: calc(1 * var(--unit)) solid var(--seam-on-board);
+}
+
+.engine-group:last-child {
   border-bottom: calc(1 * var(--unit)) solid var(--seam-on-board);
+}
+
+.engine-group-name {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font: 900 clamp(calc(32 * var(--unit)), 2.8vw, calc(44 * var(--unit)))/1 var(--display);
+  text-transform: uppercase;
+  color: var(--gold-dim);
+  padding: calc(14 * var(--unit)) 0;
+  transition: color 160ms ease-out;
+}
+
+.engine-group-name:hover {
+  color: var(--gold-light);
+}
+
+.engine-group-name[aria-expanded="true"] {
+  color: var(--gold);
 }
 
 .engine-concept {
   display: block;
   text-align: left;
-  font: 800 clamp(calc(26 * var(--unit)), 2.3vw, calc(34 * var(--unit)))/0.95 var(--display);
+  font: 800 clamp(calc(22 * var(--unit)), 1.9vw, calc(28 * var(--unit)))/0.95 var(--display);
   text-transform: uppercase;
   color: var(--gold-dim);
   transition: color 160ms ease-out;
@@ -401,7 +428,7 @@ body {
 
 .diagram {
   --link-gap: clamp(calc(48 * var(--unit)), 5vw, calc(80 * var(--unit)));
-  grid-column: 1 / span 5;
+  grid-column: 1 / span 4;
   display: grid;
   grid-template-columns: 1.3fr auto 1.5fr;
   column-gap: var(--link-gap);
@@ -478,8 +505,12 @@ body {
 }
 
 .system-simulator {
-  grid-column: 6;
+  grid-column: 5 / span 2;
   padding-left: clamp(calc(16 * var(--unit)), 1.7vw, calc(24 * var(--unit)));
+}
+
+.system-simulator h3 {
+  padding-top: calc(22 * var(--unit));
 }
 
 /* Close */
@@ -565,8 +596,8 @@ body {
   }
 
   .system-simulator {
-    grid-column: 1;
-    padding: calc(48 * var(--unit)) 0 0;
+    grid-column: 1 / span 2;
+    padding: calc(56 * var(--unit)) 0 0;
   }
 
   .diagram {
@@ -644,6 +675,10 @@ body {
     grid-template-columns: 1fr;
     row-gap: calc(28 * var(--unit));
     padding: 0 0 0 calc(24 * var(--unit));
+  }
+
+  .system-simulator {
+    grid-column: 1 / -1;
   }
 
   .diagram-operator {

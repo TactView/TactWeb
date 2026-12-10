@@ -4,6 +4,7 @@ const contactAddress = "tactview-defense@gmail.com";
 
 // Each film is public/films/<film>.mp4 with its poster public/films/<film>.jpg.
 const mainFilm = "main";
+const simulatorFilm = "simulator";
 
 interface Concept {
   title: string;
@@ -12,42 +13,103 @@ interface Concept {
   seconds: number;
 }
 
-const concepts: Concept[] = [
+interface ConceptGroup {
+  name: string;
+  concepts: Concept[];
+}
+
+const conceptGroups: ConceptGroup[] = [
   {
-    title: "One plan for the whole team",
-    sentence:
-      "Who does what, in which order, by which route. Each vehicle is sent its own work.",
-    film: "whole-team",
-    seconds: 10.367,
+    name: "Plans",
+    concepts: [
+      {
+        title: "One plan for the whole team",
+        sentence:
+          "Who does what, in which order, by which route. Each vehicle is sent its own work.",
+        film: "whole-team",
+        seconds: 10.367,
+      },
+      {
+        title: "You choose how a plan is judged",
+        sentence:
+          "Pick what matters for this mission. Every plan is weighed by it.",
+        film: "judged",
+        seconds: 10.5,
+      },
+      {
+        title: "Arriving together",
+        sentence:
+          "Vehicles starting from different places reach the target at one agreed time.",
+        film: "arriving-together",
+        seconds: 10,
+      },
+      {
+        title: "Supplying a team",
+        sentence:
+          "Loads carried from supply points to where they are needed, over as many trips as it takes.",
+        film: "supplying",
+        seconds: 10,
+      },
+    ],
   },
   {
-    title: "You choose how a plan is judged",
-    sentence: "Pick what matters for this mission. Every plan is weighed by it.",
-    film: "judged",
-    seconds: 10.5,
+    name: "Adapts",
+    concepts: [
+      {
+        title: "Plans again when things change",
+        sentence:
+          "A road closes, an enemy is reported, a vehicle drops out. The plan follows.",
+        film: "plans-again",
+        seconds: 10.767,
+      },
+      {
+        title: "Search, find, follow",
+        sentence:
+          "An area searched, a contact found, and a vehicle sent to keep track of it.",
+        film: "search-find-follow",
+        seconds: 10,
+      },
+      {
+        title: "Stops and asks",
+        sentence:
+          "When work cannot go on as planned, the engine holds, proposes a remedy and waits for the operator.",
+        film: "stops-and-asks",
+        seconds: 11.7,
+      },
+    ],
   },
   {
-    title: "Plans again when things change",
-    sentence:
-      "A road closes, an enemy is reported, a vehicle drops out. The plan follows.",
-    film: "plans-again",
-    seconds: 10.767,
-  },
-  {
-    title: "Keeps working without a link",
-    sentence:
-      "A vehicle that carries the engine goes on with its work out of radio range. The station catches up when the link returns.",
-    film: "without-a-link",
-    seconds: 10.333,
-  },
-  {
-    title: "Stops and asks",
-    sentence:
-      "When work cannot go on as planned, the engine holds, proposes a remedy and waits for the operator.",
-    film: "stops-and-asks",
-    seconds: 11.7,
+    name: "Cut off",
+    concepts: [
+      {
+        title: "Keeps going without a link",
+        sentence:
+          "A vehicle that loses its link finishes the work it was given.",
+        film: "without-a-link",
+        seconds: 10.333,
+      },
+      {
+        title: "Plans on its own",
+        sentence:
+          "A vehicle that carries the engine goes on planning out of radio range. The station catches up when the link returns.",
+        film: "own-engine",
+        seconds: 10,
+      },
+      {
+        title: "Sees ahead",
+        sentence:
+          "Move time forward to see where each vehicle will be. One that is not heard is shown where the engine expects it.",
+        film: "seeing-ahead",
+        seconds: 10,
+      },
+    ],
   },
 ];
+
+const concepts = conceptGroups.flatMap((group) => group.concepts);
+
+const firstIndexOf = (group: ConceptGroup) =>
+  concepts.indexOf(group.concepts[0]);
 
 const prefersReducedMotion = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -149,22 +211,40 @@ function EngineWall() {
     <section id="engine" className="wall wall-black" ref={wall}>
       <div className="panels engine">
         <h2 className="wall-title">The engine</h2>
-        <ol className="engine-concepts">
-          {concepts.map((item, index) => (
-            <li key={item.title}>
-              <button
-                className="engine-concept"
-                aria-current={index === activeIndex}
-                onClick={() => setActiveIndex(index)}
-              >
-                {item.title}
-              </button>
-              {index === activeIndex && (
-                <p className="engine-sentence">{item.sentence}</p>
-              )}
-            </li>
-          ))}
-        </ol>
+        <div className="engine-concepts">
+          {conceptGroups.map((group) => {
+            const open = group.concepts.includes(concept);
+            return (
+              <div className="engine-group" key={group.name}>
+                <button
+                  className="engine-group-name"
+                  aria-expanded={open}
+                  onClick={() => setActiveIndex(firstIndexOf(group))}
+                >
+                  {group.name}
+                </button>
+                {open && (
+                  <ol>
+                    {group.concepts.map((item) => (
+                      <li key={item.title}>
+                        <button
+                          className="engine-concept"
+                          aria-current={item === concept}
+                          onClick={() => setActiveIndex(concepts.indexOf(item))}
+                        >
+                          {item.title}
+                        </button>
+                        {item === concept && (
+                          <p className="engine-sentence">{item.sentence}</p>
+                        )}
+                      </li>
+                    ))}
+                  </ol>
+                )}
+              </div>
+            );
+          })}
+        </div>
         <div className="engine-screen">
           <Monitor
             film={concept.film}
@@ -257,10 +337,11 @@ function App() {
               </dl>
             </div>
             <article className="system-simulator">
+              <Monitor film={simulatorFilm} label="The simulated world" />
               <h3>The simulator</h3>
               <p>
-                A world built from real map data, where the engine is developed
-                and tested.
+                A digital twin of a real place, built from open map and height
+                data. Scenarios are set up in it to test the engine.
               </p>
             </article>
           </div>
