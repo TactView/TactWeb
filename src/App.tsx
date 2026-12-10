@@ -18,34 +18,34 @@ const concepts: Concept[] = [
     sentence:
       "Who does what, in which order, by which route. Each vehicle is sent its own work.",
     film: "whole-team",
-    seconds: 11,
+    seconds: 10.367,
   },
   {
     title: "You choose how a plan is judged",
     sentence: "Pick what matters for this mission. Every plan is weighed by it.",
     film: "judged",
-    seconds: 11,
+    seconds: 10.5,
   },
   {
     title: "Plans again when things change",
     sentence:
       "A road closes, an enemy is reported, a vehicle drops out. The plan follows.",
     film: "plans-again",
-    seconds: 11,
+    seconds: 10.767,
   },
   {
     title: "Keeps working without a link",
     sentence:
       "A vehicle that carries the engine goes on with its work out of radio range. The station catches up when the link returns.",
     film: "without-a-link",
-    seconds: 11,
+    seconds: 10.333,
   },
   {
     title: "Stops and asks",
     sentence:
       "When work cannot go on as planned, the engine holds, proposes a remedy and waits for the operator.",
     film: "stops-and-asks",
-    seconds: 11,
+    seconds: 11.7,
   },
 ];
 
