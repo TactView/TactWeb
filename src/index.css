@@ -361,14 +361,6 @@ body {
   color: var(--cream);
 }
 
-.engine-sentence {
-  font: 400 calc(16 * var(--unit))/1.45 var(--text);
-  color: var(--cream);
-  max-width: 34ch;
-  padding-top: calc(10 * var(--unit));
-  animation: panel-in 320ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
 .engine-screen {
   grid-column: 3 / span 4;
 }
@@ -389,13 +381,6 @@ body {
   background: var(--gold);
   transform-origin: left;
   transition: transform 260ms linear;
-}
-
-@keyframes panel-in {
-  from {
-    opacity: 0;
-    transform: translateY(calc(6 * var(--unit)));
-  }
 }
 
 @keyframes screen-swap {
@@ -552,6 +537,24 @@ body {
 .footer img {
   width: calc(34 * var(--unit));
   height: calc(34 * var(--unit));
+}
+
+/* Wide, short screens (16:9 and wider, the expo screen): the headline takes one line and the
+   film is sized to the height, so the whole film and its captions sit in the first screen. */
+
+@media (min-aspect-ratio: 16 / 9.6) and (min-width: 1201px) {
+  .hero-headline {
+    font-size: calc((100vw - 2 * var(--wall-inset)) / 16.9);
+    white-space: nowrap;
+  }
+
+  .hero-headline br {
+    display: none;
+  }
+
+  .hero-screen {
+    max-width: calc((100vh - calc(290 * var(--unit))) * 2);
+  }
 }
 
 /* Narrow desktops: the wall recomposes in three whole panels */

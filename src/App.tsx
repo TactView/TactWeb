@@ -27,28 +27,28 @@ const conceptGroups: ConceptGroup[] = [
         sentence:
           "Who does what, in which order, by which route. Each vehicle is sent its own work.",
         film: "whole-team",
-        seconds: 10.367,
+        seconds: 11.233,
       },
       {
         title: "You choose how a plan is judged",
         sentence:
           "Pick what matters for this mission. Every plan is weighed by it.",
         film: "judged",
-        seconds: 10.5,
+        seconds: 11.5,
       },
       {
         title: "Arriving together",
         sentence:
           "Vehicles starting from different places reach the target at one agreed time.",
         film: "arriving-together",
-        seconds: 10,
+        seconds: 12,
       },
       {
         title: "Supplying a team",
         sentence:
-          "Loads carried from supply points to where they are needed, over as many trips as it takes.",
+          "Trips planned across the vehicles, and the first load delivered.",
         film: "supplying",
-        seconds: 10,
+        seconds: 11.5,
       },
     ],
   },
@@ -58,23 +58,23 @@ const conceptGroups: ConceptGroup[] = [
       {
         title: "Plans again when things change",
         sentence:
-          "A road closes, an enemy is reported, a vehicle drops out. The plan follows.",
+          "A street is blocked, an enemy is reported, and the plan follows.",
         film: "plans-again",
-        seconds: 10.767,
+        seconds: 11.333,
       },
       {
-        title: "Search, find, follow",
+        title: "Search and find",
         sentence:
-          "An area searched, a contact found, and a vehicle sent to keep track of it.",
+          "An area searched, a contact found and answered, and a track started.",
         film: "search-find-follow",
-        seconds: 10,
+        seconds: 12.2,
       },
       {
         title: "Stops and asks",
         sentence:
           "When work cannot go on as planned, the engine holds, proposes a remedy and waits for the operator.",
         film: "stops-and-asks",
-        seconds: 11.7,
+        seconds: 11.667,
       },
     ],
   },
@@ -86,21 +86,21 @@ const conceptGroups: ConceptGroup[] = [
         sentence:
           "A vehicle that loses its link finishes the work it was given.",
         film: "without-a-link",
-        seconds: 10.333,
+        seconds: 10.833,
       },
       {
         title: "Plans on its own",
         sentence:
           "A vehicle that carries the engine goes on planning out of radio range. The station catches up when the link returns.",
         film: "own-engine",
-        seconds: 10,
+        seconds: 10.8,
       },
       {
         title: "Sees ahead",
         sentence:
           "Move time forward to see where each vehicle will be. One that is not heard is shown where the engine expects it.",
         film: "seeing-ahead",
-        seconds: 10,
+        seconds: 11.6,
       },
     ],
   },
@@ -153,7 +153,7 @@ function Monitor({
         muted
         loop={!videoRef}
         playsInline
-        preload="metadata"
+        preload={videoRef || film !== mainFilm ? "none" : "auto"}
         controls={prefersReducedMotion()}
         aria-label={label}
       />
@@ -186,7 +186,12 @@ function EngineWall() {
 
   useEffect(() => {
     const element = video.current!;
-    const advance = () => setActiveIndex((index) => (index + 1) % concepts.length);
+    let advanced = false;
+    const advance = () => {
+      if (advanced) return;
+      advanced = true;
+      setActiveIndex((index) => (index + 1) % concepts.length);
+    };
     const start = () => {
       if (inView && !prefersReducedMotion()) element.play().catch(() => undefined);
     };
@@ -195,13 +200,11 @@ function EngineWall() {
       if (element.currentTime >= concept.seconds) advance();
     };
     setProgress(0);
-    if (element.readyState >= 1) start();
-    element.addEventListener("loadedmetadata", start);
+    start();
     element.addEventListener("timeupdate", follow);
     element.addEventListener("ended", advance);
     if (!inView) element.pause();
     return () => {
-      element.removeEventListener("loadedmetadata", start);
       element.removeEventListener("timeupdate", follow);
       element.removeEventListener("ended", advance);
     };
@@ -234,9 +237,6 @@ function EngineWall() {
                         >
                           {item.title}
                         </button>
-                        {item === concept && (
-                          <p className="engine-sentence">{item.sentence}</p>
-                        )}
                       </li>
                     ))}
                   </ol>
@@ -248,7 +248,7 @@ function EngineWall() {
         <div className="engine-screen">
           <Monitor
             film={concept.film}
-            label={concept.title}
+            label={`${concept.title}. ${concept.sentence}`}
             videoRef={video}
           />
           <div className="engine-progress" aria-hidden="true">
@@ -279,7 +279,7 @@ function App() {
         <section className="wall wall-gold">
           <div className="panels hero">
             <h1 className="hero-headline">
-              Say what is wanted.
+              Say what is wanted.{" "}
               <br />
               The engine plans it.
             </h1>
@@ -341,7 +341,7 @@ function App() {
               <h3>The simulator</h3>
               <p>
                 A digital twin of a real place, built from open map and height
-                data. Scenarios are set up in it to test the engine.
+                data, where scenarios are set up and run.
               </p>
             </article>
           </div>
