@@ -2,13 +2,14 @@ import { useEffect, useRef, useState } from "react";
 
 const contactAddress = "tactview-defense@gmail.com";
 
+// Each film is public/films/<film>.mp4 with its poster public/films/<film>.jpg.
+const mainFilm = "main";
+
 interface Concept {
   title: string;
   sentence: string;
   film: string;
-  poster: string;
-  startSeconds: number;
-  playSeconds: number;
+  seconds: number;
 }
 
 const concepts: Concept[] = [
@@ -16,45 +17,35 @@ const concepts: Concept[] = [
     title: "One plan for the whole team",
     sentence:
       "Who does what, in which order, by which route. Each vehicle is sent its own work.",
-    film: "/assets/execute.mp4",
-    poster: "/assets/posters/execute.jpg",
-    startSeconds: 0,
-    playSeconds: 12,
+    film: "whole-team",
+    seconds: 11,
   },
   {
     title: "You choose how a plan is judged",
     sentence: "Pick what matters for this mission. Every plan is weighed by it.",
-    film: "/assets/integrate.mp4",
-    poster: "/assets/posters/integrate.jpg",
-    startSeconds: 0,
-    playSeconds: 12,
+    film: "judged",
+    seconds: 11,
   },
   {
     title: "Plans again when things change",
     sentence:
       "A road closes, an enemy is reported, a vehicle drops out. The plan follows.",
-    film: "/assets/execute.mp4",
-    poster: "/assets/posters/execute.jpg",
-    startSeconds: 24,
-    playSeconds: 12,
+    film: "plans-again",
+    seconds: 11,
   },
   {
     title: "Keeps working without a link",
     sentence:
       "A vehicle that carries the engine goes on with its work out of radio range. The station catches up when the link returns.",
-    film: "/assets/integrate.mp4",
-    poster: "/assets/posters/integrate.jpg",
-    startSeconds: 28,
-    playSeconds: 12,
+    film: "without-a-link",
+    seconds: 11,
   },
   {
     title: "Stops and asks",
     sentence:
       "When work cannot go on as planned, the engine holds, proposes a remedy and waits for the operator.",
-    film: "/assets/main.mp4",
-    poster: "/assets/posters/main.jpg",
-    startSeconds: 0,
-    playSeconds: 12,
+    film: "stops-and-asks",
+    seconds: 11,
   },
 ];
 
@@ -70,12 +61,10 @@ const enterFullscreen = (
 
 function Monitor({
   film,
-  poster,
   label,
   videoRef,
 }: {
   film: string;
-  poster: string;
   label: string;
   videoRef?: React.RefObject<HTMLVideoElement>;
 }) {
@@ -97,8 +86,8 @@ function Monitor({
     <figure className="monitor">
       <video
         ref={video}
-        src={film}
-        poster={poster}
+        src={`/films/${film}.mp4`}
+        poster={`/films/${film}.jpg`}
         muted
         loop={!videoRef}
         playsInline
@@ -137,13 +126,11 @@ function EngineWall() {
     const element = video.current!;
     const advance = () => setActiveIndex((index) => (index + 1) % concepts.length);
     const start = () => {
-      element.currentTime = concept.startSeconds;
       if (inView && !prefersReducedMotion()) element.play().catch(() => undefined);
     };
     const follow = () => {
-      const played = element.currentTime - concept.startSeconds;
-      setProgress(Math.min(1, Math.max(0, played / concept.playSeconds)));
-      if (played >= concept.playSeconds) advance();
+      setProgress(Math.min(1, element.currentTime / concept.seconds));
+      if (element.currentTime >= concept.seconds) advance();
     };
     setProgress(0);
     if (element.readyState >= 1) start();
@@ -181,7 +168,6 @@ function EngineWall() {
         <div className="engine-screen">
           <Monitor
             film={concept.film}
-            poster={concept.poster}
             label={concept.title}
             videoRef={video}
           />
@@ -219,8 +205,7 @@ function App() {
             </h1>
             <div className="hero-screen">
               <Monitor
-                film="/assets/main.mp4"
-                poster="/assets/posters/main.jpg"
+                film={mainFilm}
                 label="The operator's screen during a mission"
               />
             </div>
