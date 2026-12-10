@@ -46,7 +46,7 @@
   --display: "Big Shoulders Display", "Archivo Narrow", sans-serif;
   --text: "Archivo", sans-serif;
   --seam-light: rgba(255, 238, 205, 0.22);
-  --wall-light: linear-gradient(to bottom, rgba(255, 238, 205, 0.12), rgba(255, 238, 205, 0) 45%, rgba(40, 24, 4, 0.1));
+  --wall-light: linear-gradient(to bottom, rgba(23, 18, 10, 0.24), rgba(23, 18, 10, 0) calc(9 * var(--unit)), rgba(255, 238, 205, 0.13) calc(12 * var(--unit)), rgba(255, 238, 205, 0) 45%, rgba(40, 24, 4, 0.1));
 }
 
 html {
@@ -95,7 +95,7 @@ body {
 }
 
 .fascia-wordmark img {
-  height: calc(76 * var(--unit));
+  height: min(calc(76 * var(--unit)), 186px);
   width: auto;
 }
 
@@ -148,6 +148,9 @@ body {
 
 .wall-gold .panels {
   --seam: var(--seam-on-gold);
+  box-shadow:
+    inset calc(-1 * var(--unit)) 0 0 var(--seam),
+    calc(1 * var(--unit)) 0 0 var(--seam-light);
   background-image: linear-gradient(to right, var(--seam) 0 calc(1 * var(--unit)), var(--seam-light) calc(1 * var(--unit)) calc(2 * var(--unit)), transparent calc(2 * var(--unit)));
 }
 
@@ -562,6 +565,34 @@ body {
     padding: calc(48 * var(--unit)) 0 0;
   }
 
+  .diagram {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 0;
+    padding-right: 0;
+  }
+
+  .diagram-operator {
+    padding-right: calc(36 * var(--unit));
+  }
+
+  .diagram-engine {
+    justify-self: stretch;
+    margin: 0 var(--link-gap);
+    text-align: center;
+  }
+
+  .diagram-engine::before {
+    width: calc(var(--link-gap) + calc(24 * var(--unit)));
+  }
+
+  .diagram-engine::after {
+    width: calc(var(--link-gap) * 1.5);
+  }
+
+  .diagram-ends {
+    padding-left: var(--link-gap);
+  }
+
   .close .plaque {
     justify-self: start;
   }
@@ -609,7 +640,6 @@ body {
     grid-template-columns: 1fr;
     row-gap: calc(28 * var(--unit));
     padding: 0 0 0 calc(24 * var(--unit));
-    border-left: calc(1 * var(--unit)) solid var(--ink);
   }
 
   .diagram-operator {
@@ -625,8 +655,37 @@ body {
     justify-self: start;
   }
 
-  .diagram-engine::after,
-  .diagram-ends .diagram-node::after {
+  .diagram-engine {
+    margin: 0;
+  }
+
+  .diagram-ends {
+    padding-left: 0;
+  }
+
+  .diagram-node::after,
+  .diagram-ends .diagram-node::after,
+  .diagram-engine::after {
+    content: "";
+    position: absolute;
+    left: calc(-24 * var(--unit));
+    right: auto;
+    width: 0;
+    top: calc(20 * var(--unit));
+    bottom: calc(-48 * var(--unit));
+    border-top: none;
+    border-left: calc(1 * var(--unit)) solid var(--ink);
+  }
+
+  .diagram-operator::after {
+    bottom: calc(-62 * var(--unit));
+  }
+
+  .diagram-engine::after {
+    top: calc(34 * var(--unit));
+  }
+
+  .diagram-ends .diagram-node:last-child::after {
     display: none;
   }
 
@@ -644,7 +703,7 @@ body {
   }
 
   .diagram-engine::before {
-    top: 50%;
+    top: calc(34 * var(--unit));
   }
 
   .close .plaque {
