@@ -151,7 +151,7 @@ function Monitor({
         src={`/films/${film}.mp4`}
         poster={`/films/${film}.jpg`}
         muted
-        loop={!videoRef}
+        loop
         playsInline
         preload={videoRef || film !== mainFilm ? "none" : "auto"}
         controls={prefersReducedMotion()}
@@ -186,28 +186,15 @@ function EngineWall() {
 
   useEffect(() => {
     const element = video.current!;
-    let advanced = false;
-    const advance = () => {
-      if (advanced) return;
-      advanced = true;
-      setActiveIndex((index) => (index + 1) % concepts.length);
-    };
     const start = () => {
       if (inView && !prefersReducedMotion()) element.play().catch(() => undefined);
     };
-    const follow = () => {
-      setProgress(Math.min(1, element.currentTime / concept.seconds));
-      if (element.currentTime >= concept.seconds) advance();
-    };
+    const follow = () => setProgress(Math.min(1, element.currentTime / concept.seconds));
     setProgress(0);
     start();
     element.addEventListener("timeupdate", follow);
-    element.addEventListener("ended", advance);
     if (!inView) element.pause();
-    return () => {
-      element.removeEventListener("timeupdate", follow);
-      element.removeEventListener("ended", advance);
-    };
+    return () => element.removeEventListener("timeupdate", follow);
   }, [concept, inView]);
 
   return (
