@@ -270,6 +270,12 @@ function App() {
               <br />
               The engine plans it.
             </h1>
+            <p className="hero-lede">
+              A mission engine for mixed teams of ground vehicles, drones and
+              soldiers. It decides who does what and by which route, and keeps
+              the plan current as things change. When comms are denied, each
+              vehicle carries the plan on by itself.
+            </p>
             <div className="hero-screen">
               <Monitor
                 film={mainFilm}
@@ -277,11 +283,6 @@ function App() {
               />
             </div>
             <div className="hero-side">
-              <p>
-                A mission engine for mixed teams of ground vehicles, drones and
-                soldiers. It decides who does what and by which route, and keeps
-                the plan current.
-              </p>
               <a className="plaque" href="#contact">
                 Get in touch
               </a>

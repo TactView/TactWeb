@@ -275,6 +275,12 @@ body {
   padding-bottom: clamp(calc(18 * var(--unit)), 1.8vw, calc(26 * var(--unit)));
 }
 
+.hero-lede {
+  grid-column: 1 / span 5;
+  font: 500 clamp(calc(17 * var(--unit)), 1.15vw, calc(22 * var(--unit)))/1.4 var(--text);
+  padding-bottom: clamp(calc(16 * var(--unit)), 1.5vw, calc(24 * var(--unit)));
+}
+
 .hero-screen {
   grid-column: 1 / span 5;
 }
@@ -282,18 +288,12 @@ body {
 .hero-side {
   grid-column: 6;
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: calc(24 * var(--unit));
-  padding: calc(4 * var(--unit)) 0 0 clamp(calc(16 * var(--unit)), 1.7vw, calc(24 * var(--unit)));
+  align-items: flex-end;
+  padding: 0 0 0 clamp(calc(16 * var(--unit)), 1.7vw, calc(24 * var(--unit)));
 }
 
 .hero-side .plaque {
   font-size: clamp(calc(18 * var(--unit)), 1.5vw, calc(22 * var(--unit)));
-}
-
-.hero-side p {
-  font: 500 calc(17 * var(--unit))/1.45 var(--text);
 }
 
 /* Engine wall */
@@ -553,7 +553,7 @@ body {
   }
 
   .hero-screen {
-    max-width: calc((100vh - calc(290 * var(--unit))) * 2);
+    max-width: calc((100vh - calc(352 * var(--unit))) * 2);
   }
 }
 
@@ -564,6 +564,7 @@ body {
     --panel-count: 3;
   }
 
+  .hero-lede,
   .hero-screen,
   .hero-side,
   .diagram,
@@ -572,15 +573,12 @@ body {
     grid-column: 1 / -1;
   }
 
-  .hero-side {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    padding: calc(24 * var(--unit)) 0 0;
+  .hero-lede {
+    max-width: 62ch;
   }
 
-  .hero-side p {
-    max-width: 52ch;
+  .hero-side {
+    padding: calc(24 * var(--unit)) 0 0;
   }
 
   .engine-concepts,
@@ -667,11 +665,6 @@ body {
 
   .hero-headline {
     font-size: clamp(calc(34 * var(--unit)), 10.4vw, calc(80 * var(--unit)));
-  }
-
-  .hero-side {
-    flex-direction: column;
-    align-items: flex-start;
   }
 
   .diagram {
