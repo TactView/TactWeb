@@ -41,7 +41,7 @@ const conceptGroups: ConceptGroup[] = [
         sentence:
           "Vehicles starting from different places reach the target at one agreed time.",
         film: "arriving-together",
-        seconds: 12,
+        seconds: 11.167,
       },
       {
         title: "Supplying a team",
