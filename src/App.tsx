@@ -65,9 +65,9 @@ const conceptGroups: ConceptGroup[] = [
       {
         title: "Search and find",
         sentence:
-          "A drone searches an area, finds a soldier the operator answers as an enemy, and tracks it; beside it, the simulated world as the drone sees it.",
+          "A drone searches an area, finds a soldier the operator answers as an enemy, and tracks him; beside it, the soldier in the simulated world.",
         film: "search-find-follow",
-        seconds: 10.933,
+        seconds: 11.1,
       },
       {
         title: "Stops and asks",
