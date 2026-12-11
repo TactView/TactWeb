@@ -100,7 +100,7 @@ const conceptGroups: ConceptGroup[] = [
         sentence:
           "Move the mission's time forward to see where each vehicle will be and which goals it will have reached, up to the predicted end.",
         film: "seeing-ahead",
-        seconds: 11.5,
+        seconds: 11.333,
       },
     ],
   },
