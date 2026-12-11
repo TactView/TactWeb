@@ -96,9 +96,9 @@ const conceptGroups: ConceptGroup[] = [
         seconds: 10.8,
       },
       {
-        title: "Sees ahead",
+        title: "Predicts the mission",
         sentence:
-          "Move time forward to see where each vehicle will be. One that is not heard is shown where the engine expects it.",
+          "Move time forward to see what will happen in the mission. A vehicle that is not heard is shown where the engine expects it.",
         film: "seeing-ahead",
         seconds: 11.6,
       },
