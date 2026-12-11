@@ -84,16 +84,16 @@ const conceptGroups: ConceptGroup[] = [
       {
         title: "Keeps going without a link",
         sentence:
-          "A vehicle that loses its link finishes the work it was given.",
+          "A street closed while a vehicle is not heard: it drives on, and is routed round and told once it is heard again.",
         film: "without-a-link",
-        seconds: 10.833,
+        seconds: 12.3,
       },
       {
         title: "Plans on its own",
         sentence:
-          "A vehicle that carries the engine goes on planning out of radio range. The station catches up when the link returns.",
+          "A vehicle that carries the engine finds its way blocked out of radio range and plans another itself. The station learns both when the link returns.",
         film: "own-engine",
-        seconds: 10.8,
+        seconds: 12.1,
       },
       {
         title: "Predicts the mission",
