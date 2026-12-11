@@ -27,14 +27,14 @@ const conceptGroups: ConceptGroup[] = [
         sentence:
           "Who does what, in which order, by which route. Each vehicle is sent its own work.",
         film: "whole-team",
-        seconds: 11.233,
+        seconds: 10.1,
       },
       {
         title: "You choose how a plan is judged",
         sentence:
           "Pick what matters for this mission. Every plan is weighed by it.",
         film: "judged",
-        seconds: 11.5,
+        seconds: 10.467,
       },
       {
         title: "Arriving together",
@@ -46,9 +46,9 @@ const conceptGroups: ConceptGroup[] = [
       {
         title: "Supplying a team",
         sentence:
-          "Trips planned across the vehicles, and the first load delivered.",
+          "The operator sets posts, loads and vehicles; trips are planned for all four and the first load is delivered.",
         film: "supplying",
-        seconds: 11.5,
+        seconds: 13.2,
       },
     ],
   },
@@ -58,9 +58,9 @@ const conceptGroups: ConceptGroup[] = [
       {
         title: "Plans again when things change",
         sentence:
-          "A street is blocked, an enemy is reported, and the plan follows.",
+          "The operator closes a street ahead, and the route is planned again by another.",
         film: "plans-again",
-        seconds: 11.333,
+        seconds: 10.267,
       },
       {
         title: "Search and find",
@@ -74,7 +74,7 @@ const conceptGroups: ConceptGroup[] = [
         sentence:
           "When work cannot go on as planned, the engine holds, proposes a remedy and waits for the operator.",
         film: "stops-and-asks",
-        seconds: 11.667,
+        seconds: 10.467,
       },
     ],
   },
@@ -98,9 +98,9 @@ const conceptGroups: ConceptGroup[] = [
       {
         title: "Predicts the mission",
         sentence:
-          "Move time forward to see what will happen in the mission. A vehicle that is not heard is shown where the engine expects it.",
+          "Move the mission's time forward to see where each vehicle will be, up to its predicted end.",
         film: "seeing-ahead",
-        seconds: 11.6,
+        seconds: 12.133,
       },
     ],
   },
