@@ -39,13 +39,11 @@
   --gold-dim: #7a6743;
   --ink: #17120a;
   --cream: #ebe3d2;
-  --seam-on-gold: rgba(48, 32, 8, 0.32);
-  --seam-on-board: rgba(176, 133, 77, 0.18);
+  --rule-on-board: rgba(176, 133, 77, 0.18);
   --wall-inset: clamp(calc(20 * var(--unit)), 3.4vw, calc(48 * var(--unit)));
   --panel-count: 6;
   --display: "Big Shoulders Display", "Archivo Narrow", sans-serif;
   --text: "Archivo", sans-serif;
-  --seam-light: rgba(255, 238, 205, 0.22);
   --wall-light: linear-gradient(to bottom, rgba(23, 18, 10, 0.24), rgba(23, 18, 10, 0) calc(9 * var(--unit)), rgba(255, 238, 205, 0.13) calc(12 * var(--unit)), rgba(255, 238, 205, 0) 45%, rgba(40, 24, 4, 0.1));
 }
 
@@ -121,7 +119,7 @@ body {
   border-bottom-color: var(--gold-light);
 }
 
-/* Walls and their panel seams */
+/* Walls and their panels */
 
 .wall {
   padding: 0 var(--wall-inset);
@@ -138,24 +136,11 @@ body {
   color: var(--cream);
 }
 
+/* The panel grid places what hangs on a wall; it draws no lines. */
+
 .panels {
   display: grid;
   grid-template-columns: repeat(var(--panel-count), minmax(0, 1fr));
-  background-image: linear-gradient(to right, var(--seam) 0 calc(1 * var(--unit)), transparent calc(1 * var(--unit)));
-  background-size: calc(100% / var(--panel-count)) 100%;
-  box-shadow: inset calc(-1 * var(--unit)) 0 0 var(--seam);
-}
-
-.wall-gold .panels {
-  --seam: var(--seam-on-gold);
-  box-shadow:
-    inset calc(-1 * var(--unit)) 0 0 var(--seam),
-    calc(1 * var(--unit)) 0 0 var(--seam-light);
-  background-image: linear-gradient(to right, var(--seam) 0 calc(1 * var(--unit)), var(--seam-light) calc(1 * var(--unit)) calc(2 * var(--unit)), transparent calc(2 * var(--unit)));
-}
-
-.wall-black .panels {
-  --seam: var(--seam-on-board);
 }
 
 .wall-title {
@@ -318,11 +303,11 @@ body {
 }
 
 .engine-group {
-  border-top: calc(1 * var(--unit)) solid var(--seam-on-board);
+  border-top: calc(1 * var(--unit)) solid var(--rule-on-board);
 }
 
 .engine-group:last-child {
-  border-bottom: calc(1 * var(--unit)) solid var(--seam-on-board);
+  border-bottom: calc(1 * var(--unit)) solid var(--rule-on-board);
 }
 
 .engine-group-name {
@@ -372,7 +357,7 @@ body {
 .engine-progress {
   height: calc(4 * var(--unit));
   margin-top: calc(14 * var(--unit));
-  background: var(--seam-on-board);
+  background: var(--rule-on-board);
 }
 
 .engine-progress span {
@@ -409,7 +394,7 @@ body {
   padding-top: calc(6 * var(--unit));
 }
 
-/* The diagram: what plugs into the engine, drawn at the seam weight */
+/* The diagram: what plugs into the engine, drawn at one weight */
 
 .diagram {
   --link-gap: clamp(calc(48 * var(--unit)), 5vw, calc(80 * var(--unit)));

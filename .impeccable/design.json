@@ -109,19 +109,9 @@
           "#e6e6e6"
         ]
       },
-      "seam-on-gold": {
+      "rule-on-board": {
         "role": "neutral",
-        "displayName": "Seam on Gold",
-        "canonical": "rgba(48, 32, 8, 0.32)"
-      },
-      "seam-light": {
-        "role": "neutral",
-        "displayName": "Seam Light",
-        "canonical": "rgba(255, 238, 205, 0.22)"
-      },
-      "seam-on-board": {
-        "role": "neutral",
-        "displayName": "Seam on Board",
+        "displayName": "Rule on Board",
         "canonical": "rgba(176, 133, 77, 0.18)"
       }
     },
@@ -200,11 +190,6 @@
         "purpose": "The light over every gold wall's even painted field: a short shadow lip under the board above, then a soft top light; not on plaques, never on black."
       },
       {
-        "name": "seam-groove-on-gold",
-        "value": "linear-gradient(to right, var(--seam-on-gold) 0 calc(1 * var(--unit)), var(--seam-light) calc(1 * var(--unit)) calc(2 * var(--unit)), transparent calc(2 * var(--unit)))",
-        "purpose": "A panel seam on gold, cut as a groove: dark line, then light line. Seams on black are a single seam-on-board line."
-      },
-      {
         "name": "unit",
         "value": "max(1px, 100vw / 1440)",
         "purpose": "The wall unit every length is a multiple of; the stand scales as one above 1440 px."
@@ -248,15 +233,15 @@
       "name": "Gold Wall",
       "kind": "custom",
       "refersTo": "wall-gold",
-      "description": "An even painted gold field under the wall light, divided into panels by grooved seams; ink vinyl title.",
+      "description": "An even painted gold field under the wall light, ink vinyl title.",
       "html": "<section class=\"ds-wall-gold\"><div class=\"ds-panels\"><h2 class=\"ds-wall-title\">The system</h2></div></section>",
-      "css": ".ds-wall-gold { padding: 0 24px; background-color: #b78947; background-image: linear-gradient(to bottom, rgba(255, 238, 205, 0.12), rgba(255, 238, 205, 0) 45%, rgba(40, 24, 4, 0.1)); color: #17120a; } .ds-panels { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); min-height: 220px; background-image: linear-gradient(to right, rgba(48, 32, 8, 0.32) 0 1px, rgba(255, 238, 205, 0.22) 1px 2px, transparent 2px); background-size: calc(100% / 6) 100%; box-shadow: inset -1px 0 0 rgba(48, 32, 8, 0.32); } .ds-wall-title { grid-column: 1 / -1; margin: 0; padding: 56px 0 28px; font: 900 64px/0.86 \"Big Shoulders Display\", \"Archivo Narrow\", sans-serif; text-transform: uppercase; }"
+      "css": ".ds-wall-gold { padding: 0 24px; background-color: #b78947; background-image: linear-gradient(to bottom, rgba(255, 238, 205, 0.12), rgba(255, 238, 205, 0) 45%, rgba(40, 24, 4, 0.1)); color: #17120a; } .ds-panels { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); min-height: 220px; } .ds-wall-title { grid-column: 1 / -1; margin: 0; padding: 56px 0 28px; font: 900 64px/0.86 \"Big Shoulders Display\", \"Archivo Narrow\", sans-serif; text-transform: uppercase; }"
     },
     {
       "name": "Concept Reel Line",
       "kind": "custom",
       "refersTo": "concept-line",
-      "description": "One line of the engine wall's self-advancing concept list; the playing line is cream and shows its sentence.",
+      "description": "One line of the engine wall's concept list; the playing line is cream and shows its sentence.",
       "html": "<ol class=\"ds-reel\"><li><button class=\"ds-reel-line\" aria-current=\"true\">One plan for the whole team</button><p class=\"ds-reel-sentence\">Who does what, in which order, by which route.</p></li><li><button class=\"ds-reel-line\">Stops and asks</button></li></ol><div class=\"ds-reel-progress\"><span></span></div>",
       "css": ".ds-reel { list-style: none; margin: 0; padding: 24px; background: #0d0c0a; } .ds-reel li { border-top: 1px solid rgba(176, 133, 77, 0.18); padding: 16px 0; } .ds-reel li:last-child { border-bottom: 1px solid rgba(176, 133, 77, 0.18); } .ds-reel-line { display: block; padding: 0; border: 0; background: none; text-align: left; font: 800 30px/0.95 \"Big Shoulders Display\", sans-serif; text-transform: uppercase; color: #7a6743; cursor: pointer; transition: color 160ms ease-out; } .ds-reel-line:hover { color: #d6b27a; } .ds-reel-line[aria-current=\"true\"] { color: #ebe3d2; } .ds-reel-line:focus-visible { outline: 3px solid #d6b27a; outline-offset: 3px; } .ds-reel-sentence { margin: 0; padding-top: 10px; max-width: 34ch; color: #ebe3d2; font: 400 16px/1.45 Archivo, sans-serif; } .ds-reel-progress { height: 4px; background: rgba(176, 133, 77, 0.18); } .ds-reel-progress span { display: block; height: 100%; width: 40%; background: #b78947; }"
     },
@@ -271,7 +256,7 @@
   ],
   "narrative": {
     "northStar": "The Expo Stand",
-    "overview": "The page is the company's stand in an exhibition hall: a black fascia board carrying the gold wordmark, then walls of painted gold and matte black, each divided into whole panels by seams. The operator's screen is mounted flush in the wall as a plain black bezel. Everything is meant to read from across a hall first and up close second, so hierarchy comes from size, case and the seams alone, never from boxes.\n\nStructure is the only ornament. The seams, the bezels and the one-weight lines of the system diagram are the decoration; there are no cards, no rounding, no icons and no surface effects beyond a monitor's soft drop and the gold wall's soft top light. Gold walls carry near-black cut-vinyl capitals; black walls carry gold capitals. Sentences are short and set in a plain grotesque. The whole stand is drawn in one wall unit, so on a large screen it grows as one composition instead of spreading out.\n\nMotion behaves like a panel being swapped: short ease-out snaps on state change, a wipe when a monitor changes film, and nothing that floats in on scroll.",
+    "overview": "The page is the company's stand in an exhibition hall: a black fascia board carrying the gold wordmark, then walls of painted gold and matte black, laid out on a module of whole panels. The operator's screen is mounted flush in the wall as a plain black bezel. Everything is meant to read from across a hall first and up close second, so hierarchy comes from size, case and position alone, never from boxes.\n\nStructure is the only ornament. The bezels and the one-weight lines of the system diagram are the decoration; there are no cards, no rounding, no icons and no surface effects beyond a monitor's soft drop and the gold wall's soft top light. Gold walls carry near-black cut-vinyl capitals; black walls carry gold capitals. Sentences are short and set in a plain grotesque. The whole stand is drawn in one wall unit, so on a large screen it grows as one composition instead of spreading out.\n\nMotion behaves like a panel being swapped: short ease-out snaps on state change, a wipe when a monitor changes film, and nothing that floats in on scroll.",
     "keyCharacteristics": [
       "Six-panel wall module that recomposes by whole panels (6, 3, 1).",
       "Two wall materials only: evenly painted gold and matte black, alternating down the page, bounded by heavy black board edges.",
@@ -288,11 +273,11 @@
       },
       {
         "name": "The Painted Wall Rule",
-        "body": "Gold is an even painted field, lit softly from above (the wall light: a pale cream wash at the top fading out by 45%, a faint dark settle at the foot). No grain, noise or texture on any surface; seams on gold are cut as grooves, dark then light.",
+        "body": "Gold is an even painted field, lit softly from above (the wall light: a pale cream wash at the top fading out by 45%, a faint dark settle at the foot). No grain, noise or texture on any surface, and no line between panels: a line beside a sentence makes it harder to read.",
         "section": "colors"
       },
       {
-        "name": "The Size, Case and Seam Rule",
+        "name": "The Size, Case and Place Rule",
         "body": "Hierarchy is made by size, uppercase display and position on the panel grid. No boxes, badges or coloured labels to mark importance.",
         "section": "typography"
       },
@@ -303,7 +288,7 @@
       },
       {
         "name": "The Whole Panel Rule",
-        "body": "Every element starts and ends on a seam. Nothing spans a fractional panel, and the layout never breaks the module to fit content.",
+        "body": "Every element starts and ends on a panel boundary. Nothing spans a fractional panel, and the layout never breaks the module to fit content.",
         "section": "layout"
       },
       {
@@ -318,15 +303,15 @@
       },
       {
         "name": "The Ligne-Claire Rule",
-        "body": "Every drawn line in content (seams, list rules, diagram) is 1 unit. Do not add a heavier line to emphasise something; use size or material instead.",
+        "body": "Every drawn line in content (list rules, diagram) is 1 unit. Do not add a heavier line to emphasise something; use size or material instead.",
         "section": "shapes"
       }
     ],
     "dos": [
-      "Do build every section as a full-width gold or black wall on the panel grid, with the seams visible.",
+      "Do build every section as a full-width gold or black wall on the panel grid, which draws no lines.",
       "Do span whole panels and recompose 6, 3, 1 at 1200px and 900px.",
       "Do write every length as a multiple of `--unit` so the stand scales as one above 1440 px.",
-      "Do paint gold walls as an even field under the wall light, with seams cut as dark-and-light grooves.",
+      "Do paint gold walls as an even field under the wall light.",
       "Do set headings as heavy uppercase Big Shoulders Display: ink on gold, gold on black.",
       "Do keep sentences in Archivo at 16 to 22 units and under 34ch beside a monitor.",
       "Do show product films in a flush black bezel with the monitor drop.",
@@ -336,7 +321,7 @@
     "donts": [
       "Don't put grain, noise or any texture on a wall or plaque.",
       "Don't round any corner.",
-      "Don't put content in cards, outlined boxes or tinted panels; the wall and its seams are the container.",
+      "Don't put content in cards, outlined boxes or tinted panels; the wall is the container.",
       "Don't add icons or glyphs; the plaque's dash is a drawn line.",
       "Don't cast a shadow from anything but a monitor.",
       "Don't draw content lines heavier than 1 unit; heavy black rules are only the board edges.",
