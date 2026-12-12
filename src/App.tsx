@@ -114,14 +114,14 @@ const conceptGroups: ConceptGroup[] = [
         sentence:
           "Cut off, a vehicle finishes its work and returns to its start by the rule set for it; the station predicts the way out and back.",
         film: "finishes-on-its-own",
-        seconds: 15.8,
+        seconds: 20.067,
       },
       {
         title: "Goes home when cut off",
         sentence:
           "A drone that loses the link flies home by its rule, and the station shows it there before it is heard again.",
         film: "behaviour-home",
-        seconds: 9.233,
+        seconds: 11.533,
       },
     ],
   },
