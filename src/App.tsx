@@ -107,7 +107,7 @@ const conceptGroups: ConceptGroup[] = [
         sentence:
           "Three vehicles lose the link, each with a rule set beforehand: one flies home, one returns to its start when its work is done, one stays at its goal. The station shows what it expects of each.",
         film: "behaviours",
-        seconds: 12.633,
+        seconds: 19.4,
       },
       {
         title: "Comes back when done",
