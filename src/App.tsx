@@ -58,9 +58,9 @@ const conceptGroups: ConceptGroup[] = [
       {
         title: "Plans again when things change",
         sentence:
-          "The operator closes a street ahead, and the route is planned again by another.",
+          "A vehicle finds the street ahead blocked and reports it: the stretch is closed and the route goes round by another street.",
         film: "plans-again",
-        seconds: 10.267,
+        seconds: 11.133,
       },
       {
         title: "Search and find",
