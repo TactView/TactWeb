@@ -102,6 +102,27 @@ const conceptGroups: ConceptGroup[] = [
         film: "seeing-ahead",
         seconds: 11.333,
       },
+      {
+        title: "Follows your rules",
+        sentence:
+          "Three vehicles lose the link, each with a rule set beforehand: one flies home, one returns to its start when its work is done, one stays at its goal. The station shows what it expects of each.",
+        film: "behaviours",
+        seconds: 12.633,
+      },
+      {
+        title: "Comes back when done",
+        sentence:
+          "Cut off, a vehicle finishes its work and returns to its start by the rule set for it; the station predicts the way out and back.",
+        film: "finishes-on-its-own",
+        seconds: 15.8,
+      },
+      {
+        title: "Goes home when cut off",
+        sentence:
+          "A drone that loses the link flies home by its rule, and the station shows it there before it is heard again.",
+        film: "behaviour-home",
+        seconds: 9.233,
+      },
     ],
   },
 ];
