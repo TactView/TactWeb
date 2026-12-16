@@ -90,6 +90,12 @@ components:
     backgroundColor: "{colors.bezel}"
     rounded: "{rounded.none}"
     padding: "clamp(calc(6 * var(--unit)), 0.7vw, calc(10 * var(--unit)))"
+  monitor-control:
+    backgroundColor: "rgba(0, 0, 0, 0.72)"
+    textColor: "{colors.cream}"
+    padding: "calc(8 * var(--unit)) calc(12 * var(--unit))"
+  monitor-control-hover:
+    textColor: "{colors.gold-light}"
   concept-line:
     textColor: "{colors.gold-dim}"
     typography: "{typography.subtitle}"
@@ -129,7 +135,7 @@ A two-material palette: painted gold and matte black board, with ink and cream a
 ### Primary
 
 - **Painted Gold** (gold): the gold wall material, an even painted field under the wall light; the display colour on black walls; the progress fill; the footer text. Also the close's gold plaque, flat with no light.
-- **Lit Gold** (gold-light): the lit state. Hover colour for nav and concept lines, the dark plaque's lettering, the diagram engine's lettering, the focus ring on black.
+- **Lit Gold** (gold-light): the lit state. Hover colour for nav, concept lines and a monitor's buttons, the dark plaque's lettering, the diagram engine's lettering, the focus ring on black and inside a monitor.
 - **Unlit Gold** (gold-dim): concept lines not currently playing; scrollbar thumb. Used only at display sizes, where its contrast on board holds.
 
 ### Neutral
@@ -160,11 +166,11 @@ Sizes are in wall units (1 unit = 1px at 1440 px wide and below, larger above).
 - **Display** (900, 64 to 168 units at 11vw, 0.82, uppercase): the close's headline only.
 - **Headline** (900, 48 to 108 units at 7vw, 0.86, uppercase): the hero's two vinyl lines across the full width; 34 to 80 units at 10.4vw on phones.
 - **Title** (900, 52 to 96 units at 6.2vw, 0.86, uppercase): wall titles, spanning all panels.
-- **Subtitle** (800 to 900, 26 to 36 units, uppercase): concept lines and system node names.
+- **Subtitle** (900, 26 to 36 units at 2.4vw, uppercase): system node names. The engine's group names are set at 32 to 44 units (2.8vw), its concept lines at 800, 22 to 28 units (1.9vw), 0.95.
 - **Plaque** (800, 22 units, 1, 0.04em, uppercase): the action plaque; on the gold plaque carrying an address, sentence case at 0.01em.
 - **Body Lead** (400, 18 to 22 units at 1.5vw, 1.4): the close sentence; the hero sentence at 500, 17 to 22 units, 1.4.
 - **Body** (400 to 500, 16 units, 1.45, max 34ch): every short sentence under a heading.
-- **Label** (600, 15 units, 1): fascia nav; 13 units for the monitor's full-screen button, 14 for the footer.
+- **Label** (600, 15 units, 1): fascia nav; 13 units for a monitor's buttons, 14 for the footer.
 
 ### Named Rules
 
@@ -176,7 +182,7 @@ Sizes are in wall units (1 unit = 1px at 1440 px wide and below, larger above).
 
 Every length is written in the wall unit, `max(1px, 100vw / 1440)`: at 1440 px and below one unit is one pixel and the fluid clamps behave as usual; above 1440 px type, gaps, rules and bezels grow together, so the stand keeps its proportions on a large screen instead of thinning out.
 
-The wall is a CSS grid of `--panel-count` equal columns inside a side inset of 20 to 48 units at 3.4vw. The grid places what hangs on a wall and draws no lines. Elements span whole panels: the hero's sentence and its monitor under it take five of six, its plaque the sixth; the engine's concept list takes two, its monitor four; the diagram four, the simulator two (its clip above its heading).
+The wall is a CSS grid of `--panel-count` equal columns inside a side inset of 20 to 48 units at 3.4vw. The grid places what hangs on a wall and draws no lines. Elements span whole panels: under the headline, the hero's sentence (one wide block on the left) and its monitor under it take five of six, and the "Get in touch" plaque stands in the sixth at the monitor's foot; the engine's concept list takes two, its monitor four; the diagram four, the simulator two (its clip above its heading).
 
 Responsive behaviour recomposes by whole panels: six panels above 1200px, three up to 900px, one below 900px, so every element keeps whole panels. On wide, short screens (16:9 and wider, above 1200px), the headline takes one line across the wall and the hero film is sized to the screen's height, so the whole film and its captions sit in the first screen. At three panels the hero side panel becomes a row under the monitor, and the engine's monitor spans the wall with its concept list under it. At one panel the fascia stacks centred and drops the emblem, and the diagram becomes a single vertical line.
 
@@ -214,7 +220,7 @@ Character: a dark stand sign with one cut dash, the only call to action on its w
 - **Dark plaque:** ink slab, lit-gold uppercase display lettering at 22 units, padding 17 by 18 units, a 22 by 2 unit dash after the label in the text colour.
 - **Hover:** background goes to bezel black, the dash extends to 34 units over 200ms with `cubic-bezier(0.16, 1, 0.3, 1)`; colours change over 160ms ease-out.
 - **Gold plaque:** flat painted-gold slab with ink lettering, sentence case; hover lights to lit gold. Used on a black wall, where the dark plaque would disappear.
-- **Focus:** 3-unit lit-gold outline offset 3 units; ink outline on gold walls.
+- **Focus:** 3-unit lit-gold outline offset 3 units; ink outline on gold walls; inside a monitor lit gold, offset 0.
 
 ### Navigation (Fascia)
 
@@ -224,11 +230,11 @@ Character: a dark stand sign with one cut dash, the only call to action on its w
 
 ### Monitor
 
-A flush black bezel (6 to 10 units at 0.7vw) around a 2:1 film, with the monitor drop. Each film is `/films/<name>.mp4` with its poster `/films/<name>.jpg`. A "Full screen" text button (13 units, cream on 72% black) sits bottom right, revealed on hover or focus and always visible on touch. Films play only while in view; with reduced motion they show controls and do not autoplay.
+A flush black bezel (6 to 10 units at 0.7vw) around a 2:1 film, with the monitor drop. Each film is `/films/<name>.mp4` at its full 2560 by 1280 resolution, with its poster `/films/<name>.jpg`. A film plays, muted and looping, while at least 35% of it is in view. Two text buttons sit side by side in its bottom right corner, "Pause" (reading "Play" while paused) and "Full screen" (13 units, cream on 72% black, lit gold on hover), revealed on hover or keyboard focus. On touch they are always shown and sit in the top right corner instead, clear of the caption each film carries at its foot. A visitor's pause holds when the film scrolls out of view and back; choosing another concept plays its film. With reduced motion films do not autoplay and show the browser's own controls in place of the two buttons.
 
 ### Concept Reel (signature)
 
-The engine wall's concepts beside one monitor (under it at three panels and fewer), in three groups. Group names are heavy uppercase lines between 1-unit rules, unlit gold, the open group in gold; only the open group shows its concept lines, smaller uppercase in unlit gold, the playing one cream. The films caption themselves, so the wall shows no sentence of its own; each concept's sentence is its film's accessible description. A film replays until another concept is chosen; choosing a group plays its first concept. The monitor wipes in from the top when its film changes (360ms), and a 4-unit track in the rule colour beneath fills with gold as the film plays. Groups keep the list no taller than the monitor beside it, however many concepts there are.
+The engine wall's concepts beside one monitor (under it at three panels and fewer), in three groups: Plans (four films), Adapts (three) and Cut off (six). Group names are heavy uppercase lines between 1-unit rules, unlit gold, the open group in gold; only the open group shows its concept lines, smaller uppercase in unlit gold, the playing one cream. The films caption themselves, so the wall shows no sentence of its own; each concept's title and sentence are its film's accessible description. A film replays until the visitor chooses another concept; nothing advances by itself. Choosing a group plays its first concept. The monitor wipes in from the top when its film changes (360ms), and a 4-unit track in the rule colour beneath fills with gold as the film plays. The list is never taller than the monitor beside it: beside the monitor its spacing scales with the width as the monitor does (group names 10 to 13 units at 0.85vw above and below, concept lines 4 to 6 units at 0.4vw), which holds six lines in one group at every six-panel width; under the monitor the spacing is 14 and 7 units.
 
 ### System Diagram (signature)
 

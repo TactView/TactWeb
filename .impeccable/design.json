@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-10T00:00:00Z",
+  "generatedAt": "2026-12-16T00:00:00Z",
   "title": "Design System: TactView",
   "extensions": {
     "colorMeta": {
@@ -122,7 +122,7 @@
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "The hero's two vinyl lines across the full width."
+        "purpose": "The hero's two vinyl lines across the full width; one line on wide, short screens."
       },
       "title": {
         "displayName": "Wall Title",
@@ -130,7 +130,7 @@
       },
       "subtitle": {
         "displayName": "Subtitle",
-        "purpose": "Concept lines and system node names."
+        "purpose": "System node names; the engine's group names and concept lines are set near it (32 to 44 and 22 to 28 units)."
       },
       "plaque": {
         "displayName": "Plaque",
@@ -138,7 +138,7 @@
       },
       "body-lead": {
         "displayName": "Body Lead",
-        "purpose": "The close sentence and the hero sentence."
+        "purpose": "The close sentence and the hero sentence, one wide block on the left under the headline."
       },
       "body": {
         "displayName": "Body",
@@ -146,7 +146,7 @@
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Fascia nav, monitor button, footer."
+        "purpose": "Fascia nav, a monitor's two buttons, footer."
       }
     },
     "shadows": [
@@ -165,7 +165,7 @@
       {
         "name": "ease-panel",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Panel swaps: plaque dash (200ms), sentence fade-up of 6 units (320ms), monitor wipe (360ms)."
+        "purpose": "Panel swaps: plaque dash (200ms), monitor wipe when the engine's film changes (360ms)."
       },
       {
         "name": "progress",
@@ -225,9 +225,9 @@
       "name": "Monitor",
       "kind": "card",
       "refersTo": "monitor",
-      "description": "A flush black bezel around a 2:1 film (/films/<name>.mp4, poster /films/<name>.jpg), with the one shadow in the system.",
-      "html": "<figure class=\"ds-monitor\"><div class=\"ds-monitor-screen\"></div><button class=\"ds-monitor-full\">Full screen</button></figure>",
-      "css": ".ds-monitor { position: relative; margin: 0; background: #000; padding: 8px; box-shadow: 0 22px 40px -24px rgba(20, 12, 0, 0.75); } .ds-monitor-screen { aspect-ratio: 2 / 1; background: #1f1d19; } .ds-monitor-full { position: absolute; right: 8px; bottom: 8px; padding: 8px 12px; border: 0; background: rgba(0, 0, 0, 0.72); color: #ebe3d2; font: 600 13px/1 Archivo, sans-serif; opacity: 0; transition: opacity 160ms ease-out; } .ds-monitor:hover .ds-monitor-full, .ds-monitor-full:focus-visible { opacity: 1; }"
+      "description": "A flush black bezel around a 2:1 film (/films/<name>.mp4 at full resolution, poster /films/<name>.jpg), with the one shadow in the system. The film plays muted and looping while in view; \"Pause\" (\"Play\" while paused) and \"Full screen\" sit bottom right, shown on hover or focus, and on touch always shown at the top right, clear of the film's caption. With reduced motion the browser's own controls replace them.",
+      "html": "<figure class=\"ds-monitor\"><div class=\"ds-monitor-screen\"></div><div class=\"ds-monitor-controls\"><button class=\"ds-monitor-control\">Pause</button><button class=\"ds-monitor-control\">Full screen</button></div></figure>",
+      "css": ".ds-monitor { position: relative; margin: 0; background: #000; padding: 8px; box-shadow: 0 22px 40px -24px rgba(20, 12, 0, 0.75); } .ds-monitor-screen { aspect-ratio: 2 / 1; background: #1f1d19; } .ds-monitor-controls { position: absolute; right: 8px; bottom: 8px; display: flex; gap: 2px; opacity: 0; transition: opacity 160ms ease-out; } .ds-monitor:hover .ds-monitor-controls, .ds-monitor-controls:focus-within { opacity: 1; } .ds-monitor-control { padding: 8px 12px; border: 0; background: rgba(0, 0, 0, 0.72); color: #ebe3d2; font: 600 13px/1 Archivo, sans-serif; cursor: pointer; transition: color 160ms ease-out; } .ds-monitor-control:hover { color: #d6b27a; } .ds-monitor-control:focus-visible { outline: 3px solid #d6b27a; outline-offset: 0; }"
     },
     {
       "name": "Gold Wall",
@@ -238,12 +238,12 @@
       "css": ".ds-wall-gold { padding: 0 24px; background-color: #b78947; background-image: linear-gradient(to bottom, rgba(255, 238, 205, 0.12), rgba(255, 238, 205, 0) 45%, rgba(40, 24, 4, 0.1)); color: #17120a; } .ds-panels { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); min-height: 220px; } .ds-wall-title { grid-column: 1 / -1; margin: 0; padding: 56px 0 28px; font: 900 64px/0.86 \"Big Shoulders Display\", \"Archivo Narrow\", sans-serif; text-transform: uppercase; }"
     },
     {
-      "name": "Concept Reel Line",
+      "name": "Concept Reel",
       "kind": "custom",
       "refersTo": "concept-line",
-      "description": "One line of the engine wall's concept list; the playing line is cream and shows its sentence.",
-      "html": "<ol class=\"ds-reel\"><li><button class=\"ds-reel-line\" aria-current=\"true\">One plan for the whole team</button><p class=\"ds-reel-sentence\">Who does what, in which order, by which route.</p></li><li><button class=\"ds-reel-line\">Stops and asks</button></li></ol><div class=\"ds-reel-progress\"><span></span></div>",
-      "css": ".ds-reel { list-style: none; margin: 0; padding: 24px; background: #0d0c0a; } .ds-reel li { border-top: 1px solid rgba(176, 133, 77, 0.18); padding: 16px 0; } .ds-reel li:last-child { border-bottom: 1px solid rgba(176, 133, 77, 0.18); } .ds-reel-line { display: block; padding: 0; border: 0; background: none; text-align: left; font: 800 30px/0.95 \"Big Shoulders Display\", sans-serif; text-transform: uppercase; color: #7a6743; cursor: pointer; transition: color 160ms ease-out; } .ds-reel-line:hover { color: #d6b27a; } .ds-reel-line[aria-current=\"true\"] { color: #ebe3d2; } .ds-reel-line:focus-visible { outline: 3px solid #d6b27a; outline-offset: 3px; } .ds-reel-sentence { margin: 0; padding-top: 10px; max-width: 34ch; color: #ebe3d2; font: 400 16px/1.45 Archivo, sans-serif; } .ds-reel-progress { height: 4px; background: rgba(176, 133, 77, 0.18); } .ds-reel-progress span { display: block; height: 100%; width: 40%; background: #b78947; }"
+      "description": "The engine wall's concept list in three groups (Plans, Adapts, Cut off); only the open group shows its lines, the playing one cream. No sentence is shown: each concept's sentence is its film's accessible description. A film replays until another concept is chosen. Beside the monitor the list's spacing scales with the width so it is never taller than the monitor.",
+      "html": "<div class=\"ds-reel\"><div class=\"ds-reel-group\"><button class=\"ds-reel-group-name\" aria-expanded=\"true\">Plans</button><ol><li><button class=\"ds-reel-line\" aria-current=\"true\">One plan for the whole team</button></li><li><button class=\"ds-reel-line\">Arriving together</button></li></ol></div><div class=\"ds-reel-group\"><button class=\"ds-reel-group-name\" aria-expanded=\"false\">Adapts</button></div></div><div class=\"ds-reel-progress\"><span></span></div>",
+      "css": ".ds-reel { padding: 24px; background: #0d0c0a; } .ds-reel ol { list-style: none; margin: 0; padding: 0 0 13px; } .ds-reel li { padding: 6px 0; } .ds-reel-group { border-top: 1px solid rgba(176, 133, 77, 0.18); } .ds-reel-group:last-child { border-bottom: 1px solid rgba(176, 133, 77, 0.18); } .ds-reel-group-name, .ds-reel-line { display: block; padding: 0; border: 0; background: none; text-align: left; text-transform: uppercase; color: #7a6743; cursor: pointer; transition: color 160ms ease-out; } .ds-reel-group-name { width: 100%; padding: 12px 0; font: 900 40px/1 \"Big Shoulders Display\", sans-serif; } .ds-reel-group-name[aria-expanded=\"true\"] { color: #b78947; } .ds-reel-line { font: 800 27px/0.95 \"Big Shoulders Display\", sans-serif; } .ds-reel-group-name:hover, .ds-reel-line:hover { color: #d6b27a; } .ds-reel-line[aria-current=\"true\"] { color: #ebe3d2; } .ds-reel button:focus-visible { outline: 3px solid #d6b27a; outline-offset: 3px; } .ds-reel-progress { height: 4px; background: rgba(176, 133, 77, 0.18); } .ds-reel-progress span { display: block; height: 100%; width: 40%; background: #b78947; }"
     },
     {
       "name": "Diagram Engine Node",
