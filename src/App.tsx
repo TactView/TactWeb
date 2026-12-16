@@ -68,6 +68,18 @@ const conceptGroups: ConceptGroup[] = [
           "When work cannot go on as planned, the engine holds, proposes a remedy and waits for the operator.",
         film: "stops-and-asks",
       },
+      {
+        title: "Reads the situation",
+        sentence:
+          "Asked for its assessment, the AI evaluation sees enemies on the supply run's way and plans it away from them. You rate the answer and can take the change back.",
+        film: "ai-evaluation-reads",
+      },
+      {
+        title: "Takes your rule",
+        sentence:
+          "You write a rule in your own words. The next assessment keeps to it and says which rule holds it back.",
+        film: "ai-evaluation-rule",
+      },
     ],
   },
   {
