@@ -176,7 +176,7 @@ body {
 /* Monitors: flush black bezels in the wall */
 
 .monitor {
-  position: relative;
+  grid-area: 1 / 1;
   background: #000;
   padding: clamp(calc(6 * var(--unit)), 0.7vw, calc(10 * var(--unit)));
   box-shadow: 0 calc(22 * var(--unit)) calc(40 * var(--unit))
@@ -195,28 +195,36 @@ body {
   background: #000;
 }
 
+/* A monitor's film, its progress track and its two buttons share one grid column. With a mouse
+   the buttons lie over the film's bottom right corner; on touch, where they stay in view, they
+   are a row under the monitor, clear of the film. */
+
+.monitor-mount {
+  display: grid;
+}
+
 .monitor-controls {
-  position: absolute;
-  right: clamp(calc(6 * var(--unit)), 0.7vw, calc(10 * var(--unit)));
-  bottom: clamp(calc(6 * var(--unit)), 0.7vw, calc(10 * var(--unit)));
+  grid-area: 1 / 1;
+  align-self: end;
+  justify-self: end;
+  position: relative;
+  margin: clamp(calc(6 * var(--unit)), 0.7vw, calc(10 * var(--unit)));
   display: flex;
   gap: calc(2 * var(--unit));
   opacity: 0;
   transition: opacity 160ms ease-out;
 }
 
-.monitor:hover .monitor-controls,
+.monitor-mount:hover .monitor-controls,
 .monitor-controls:focus-within {
   opacity: 1;
 }
 
-/* On touch the controls stay in view, so they move to the top, clear of the films' captions. */
-
 @media (hover: none) {
   .monitor-controls {
+    grid-area: 3 / 1;
+    margin: calc(8 * var(--unit)) 0 0;
     opacity: 1;
-    top: clamp(calc(6 * var(--unit)), 0.7vw, calc(10 * var(--unit)));
-    bottom: auto;
   }
 }
 
@@ -232,7 +240,7 @@ body {
   color: var(--gold-light);
 }
 
-.monitor :focus-visible {
+.monitor-mount :focus-visible {
   outline-color: var(--gold-light);
   outline-offset: 0;
 }
@@ -401,13 +409,14 @@ body {
   animation: screen-swap 360ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.engine-progress {
+.monitor-progress {
+  grid-area: 2 / 1;
   height: calc(4 * var(--unit));
   margin-top: calc(14 * var(--unit));
   background: var(--rule-on-board);
 }
 
-.engine-progress span {
+.monitor-progress span {
   display: block;
   height: 100%;
   background: var(--gold);

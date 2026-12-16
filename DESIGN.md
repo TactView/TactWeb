@@ -220,7 +220,7 @@ Character: a dark stand sign with one cut dash, the only call to action on its w
 - **Dark plaque:** ink slab, lit-gold uppercase display lettering at 22 units, padding 17 by 18 units, a 22 by 2 unit dash after the label in the text colour.
 - **Hover:** background goes to bezel black, the dash extends to 34 units over 200ms with `cubic-bezier(0.16, 1, 0.3, 1)`; colours change over 160ms ease-out.
 - **Gold plaque:** flat painted-gold slab with ink lettering, sentence case; hover lights to lit gold. Used on a black wall, where the dark plaque would disappear.
-- **Focus:** 3-unit lit-gold outline offset 3 units; ink outline on gold walls; inside a monitor lit gold, offset 0.
+- **Focus:** 3-unit lit-gold outline offset 3 units; ink outline on gold walls; on a monitor's film and buttons lit gold, offset 0.
 
 ### Navigation (Fascia)
 
@@ -230,7 +230,7 @@ Character: a dark stand sign with one cut dash, the only call to action on its w
 
 ### Monitor
 
-A flush black bezel (6 to 10 units at 0.7vw) around a 2:1 film, with the monitor drop. Each film is `/films/<name>.mp4` at its full 2560 by 1280 resolution, with its poster `/films/<name>.jpg`. A film plays, muted and looping, while at least 35% of it is in view. Two text buttons sit side by side in its bottom right corner, "Pause" (reading "Play" while paused) and "Full screen" (13 units, cream on 72% black, lit gold on hover), revealed on hover or keyboard focus. On touch they are always shown and sit in the top right corner instead, clear of the caption each film carries at its foot. A visitor's pause holds when the film scrolls out of view and back; choosing another concept plays its film. With reduced motion films do not autoplay and show the browser's own controls in place of the two buttons.
+A flush black bezel (6 to 10 units at 0.7vw) around a 2:1 film, with the monitor drop. Each film is `/films/<name>.mp4` at its full 2560 by 1280 resolution, with its poster `/films/<name>.jpg`. A film plays, muted and looping, while at least 35% of it is in view. Two text buttons sit side by side in its bottom right corner, "Pause" (reading "Play" while paused) and "Full screen" (13 units, cream on 72% black, lit gold on hover), revealed on hover or keyboard focus. On touch, where they are always shown, they leave the film: a slim row under the monitor, right-aligned to its edge, 8 units below it (below the engine's progress track, which stays 14 units under the film). A visitor's pause holds when the film scrolls out of view and back; choosing another concept plays its film. With reduced motion films do not autoplay and show the browser's own controls in place of the two buttons.
 
 ### Concept Reel (signature)
 

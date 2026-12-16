@@ -133,15 +133,16 @@ const enterFullscreen = (
 function Monitor({
   film,
   label,
-  onProgress,
+  showsProgress = false,
 }: {
   film: string;
   label: string;
-  onProgress?: (share: number) => void;
+  showsProgress?: boolean;
 }) {
   const video = useRef<HTMLVideoElement>(null);
   const pausedByVisitor = useRef(false);
   const [playing, setPlaying] = useState(false);
+  const [progress, setProgress] = useState(0);
   const reducedMotion = prefersReducedMotion();
 
   useEffect(() => {
@@ -167,28 +168,33 @@ function Monitor({
   };
 
   return (
-    <figure className="monitor">
-      <video
-        ref={video}
-        src={`/films/${film}.mp4`}
-        poster={`/films/${film}.jpg`}
-        muted
-        loop
-        playsInline
-        preload={film === mainFilm ? "auto" : "none"}
-        controls={reducedMotion}
-        aria-label={label}
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-        onTimeUpdate={
-          onProgress &&
-          ((event) =>
-            onProgress(
+    <div className="monitor-mount">
+      <figure className="monitor">
+        <video
+          ref={video}
+          src={`/films/${film}.mp4`}
+          poster={`/films/${film}.jpg`}
+          muted
+          loop
+          playsInline
+          preload={film === mainFilm ? "auto" : "none"}
+          controls={reducedMotion}
+          aria-label={label}
+          onPlay={() => setPlaying(true)}
+          onPause={() => setPlaying(false)}
+          onTimeUpdate={(event) =>
+            setProgress(
               event.currentTarget.currentTime / event.currentTarget.duration ||
                 0,
-            ))
-        }
-      />
+            )
+          }
+        />
+      </figure>
+      {showsProgress && (
+        <div className="monitor-progress" aria-hidden="true">
+          <span style={{ transform: `scaleX(${progress})` }} />
+        </div>
+      )}
       {!reducedMotion && (
         <div className="monitor-controls">
           <button className="monitor-control" onClick={togglePlaying}>
@@ -202,19 +208,13 @@ function Monitor({
           </button>
         </div>
       )}
-    </figure>
+    </div>
   );
 }
 
 function EngineWall() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [progress, setProgress] = useState(0);
   const concept = concepts[activeIndex];
-
-  const choose = (index: number) => {
-    setActiveIndex(index);
-    setProgress(0);
-  };
 
   return (
     <section id="engine" className="wall wall-black">
@@ -228,7 +228,7 @@ function EngineWall() {
                 <button
                   className="engine-group-name"
                   aria-expanded={open}
-                  onClick={() => choose(firstIndexOf(group))}
+                  onClick={() => setActiveIndex(firstIndexOf(group))}
                 >
                   {group.name}
                 </button>
@@ -239,7 +239,7 @@ function EngineWall() {
                         <button
                           className="engine-concept"
                           aria-current={item === concept}
-                          onClick={() => choose(concepts.indexOf(item))}
+                          onClick={() => setActiveIndex(concepts.indexOf(item))}
                         >
                           {item.title}
                         </button>
@@ -256,11 +256,8 @@ function EngineWall() {
             key={concept.film}
             film={concept.film}
             label={`${concept.title}. ${concept.sentence}`}
-            onProgress={setProgress}
+            showsProgress
           />
-          <div className="engine-progress" aria-hidden="true">
-            <span style={{ transform: `scaleX(${progress})` }} />
-          </div>
         </div>
       </div>
     </section>
