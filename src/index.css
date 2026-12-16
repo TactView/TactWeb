@@ -316,13 +316,16 @@ body {
   padding-right: clamp(calc(20 * var(--unit)), 2.2vw, calc(32 * var(--unit)));
 }
 
+/* Beside the monitor the list's spacing scales with the width, as the monitor does, so the
+   longest group stays no taller than the monitor. */
+
 .engine-concepts ol {
   list-style: none;
-  padding-bottom: calc(14 * var(--unit));
+  padding-bottom: clamp(calc(10 * var(--unit)), 0.9vw, calc(13 * var(--unit)));
 }
 
 .engine-concepts li {
-  padding: calc(7 * var(--unit)) 0;
+  padding: clamp(calc(4 * var(--unit)), 0.4vw, calc(6 * var(--unit))) 0;
 }
 
 .engine-group {
@@ -341,7 +344,7 @@ body {
     var(--display);
   text-transform: uppercase;
   color: var(--gold-dim);
-  padding: calc(14 * var(--unit)) 0;
+  padding: clamp(calc(10 * var(--unit)), 0.85vw, calc(13 * var(--unit))) 0;
   transition: color 160ms ease-out;
 }
 
@@ -611,6 +614,18 @@ body {
   .engine-concepts {
     grid-row: 3;
     padding-right: 0;
+  }
+
+  .engine-group-name {
+    padding: calc(14 * var(--unit)) 0;
+  }
+
+  .engine-concepts ol {
+    padding-bottom: calc(14 * var(--unit));
+  }
+
+  .engine-concepts li {
+    padding: calc(7 * var(--unit)) 0;
   }
 
   .system-simulator {
