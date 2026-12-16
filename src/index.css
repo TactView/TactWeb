@@ -195,27 +195,42 @@ body {
   background: #000;
 }
 
-.monitor-fullscreen {
+.monitor-controls {
   position: absolute;
   right: clamp(calc(6 * var(--unit)), 0.7vw, calc(10 * var(--unit)));
   bottom: clamp(calc(6 * var(--unit)), 0.7vw, calc(10 * var(--unit)));
-  padding: calc(8 * var(--unit)) calc(12 * var(--unit));
-  background: rgba(0, 0, 0, 0.72);
-  color: var(--cream);
-  font: 600 calc(13 * var(--unit))/1 var(--text);
+  display: flex;
+  gap: calc(2 * var(--unit));
   opacity: 0;
   transition: opacity 160ms ease-out;
 }
 
-.monitor:hover .monitor-fullscreen,
-.monitor-fullscreen:focus-visible {
+.monitor:hover .monitor-controls,
+.monitor-controls:focus-within {
   opacity: 1;
 }
 
 @media (hover: none) {
-  .monitor-fullscreen {
+  .monitor-controls {
     opacity: 1;
   }
+}
+
+.monitor-control {
+  padding: calc(8 * var(--unit)) calc(12 * var(--unit));
+  background: rgba(0, 0, 0, 0.72);
+  color: var(--cream);
+  font: 600 calc(13 * var(--unit))/1 var(--text);
+  transition: color 160ms ease-out;
+}
+
+.monitor-control:hover {
+  color: var(--gold-light);
+}
+
+.monitor :focus-visible {
+  outline-color: var(--gold-light);
+  outline-offset: 0;
 }
 
 /* The plaque: the stand's one action */

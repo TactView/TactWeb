@@ -10,7 +10,6 @@ interface Concept {
   title: string;
   sentence: string;
   film: string;
-  seconds: number;
 }
 
 interface ConceptGroup {
@@ -27,28 +26,24 @@ const conceptGroups: ConceptGroup[] = [
         sentence:
           "Who does what, in which order, by which route. Each vehicle is sent its own work.",
         film: "whole-team",
-        seconds: 10.1,
       },
       {
         title: "You choose how a plan is judged",
         sentence:
           "Pick what matters for this mission. Every plan is weighed by it.",
         film: "judged",
-        seconds: 10.467,
       },
       {
         title: "Arriving together",
         sentence:
           "Vehicles starting from different places reach the target at one agreed time.",
         film: "arriving-together",
-        seconds: 11.167,
       },
       {
         title: "Supplying a team",
         sentence:
           "The operator sets posts, loads and vehicles; trips are planned for all four and the first load is delivered.",
         film: "supplying",
-        seconds: 13.2,
       },
     ],
   },
@@ -60,21 +55,18 @@ const conceptGroups: ConceptGroup[] = [
         sentence:
           "A vehicle finds the street ahead blocked and reports it: the stretch is closed and the route goes round by another street.",
         film: "plans-again",
-        seconds: 11.133,
       },
       {
         title: "Search and find",
         sentence:
           "A drone searches an area, finds a soldier the operator answers as an enemy, and tracks him; beside it, the soldier in the simulated world.",
         film: "search-find-follow",
-        seconds: 11.1,
       },
       {
         title: "Stops and asks",
         sentence:
           "When work cannot go on as planned, the engine holds, proposes a remedy and waits for the operator.",
         film: "stops-and-asks",
-        seconds: 10.467,
       },
     ],
   },
@@ -86,42 +78,36 @@ const conceptGroups: ConceptGroup[] = [
         sentence:
           "A street closed while a vehicle is not heard: it drives on, and is routed round and told once it is heard again.",
         film: "without-a-link",
-        seconds: 12.967,
       },
       {
         title: "Plans on its own",
         sentence:
           "A vehicle that carries the engine finds its way blocked out of radio range and plans another itself. The station learns both when the link returns.",
         film: "own-engine",
-        seconds: 12.167,
       },
       {
         title: "Predicts the mission",
         sentence:
           "Move the mission's time forward to see where each vehicle will be and which goals it will have reached, up to the predicted end.",
         film: "seeing-ahead",
-        seconds: 11.333,
       },
       {
         title: "Follows your rules",
         sentence:
           "Three vehicles lose the link, each with a rule set beforehand: one flies home, one returns to its start when its work is done, one stays at its goal. The station shows what it expects of each.",
         film: "behaviours",
-        seconds: 19.4,
       },
       {
         title: "Comes back when done",
         sentence:
           "Cut off, a vehicle finishes its work and returns to its start by the rule set for it; the station predicts the way out and back.",
         film: "finishes-on-its-own",
-        seconds: 20.067,
       },
       {
         title: "Goes home when cut off",
         sentence:
           "A drone that loses the link flies home by its rule, and the station shows it there before it is heard again.",
         film: "behaviour-home",
-        seconds: 11.533,
       },
     ],
   },
@@ -142,28 +128,43 @@ const enterFullscreen = (
     ? video.requestFullscreen()
     : video.webkitEnterFullscreen?.();
 
+// A film plays while in view, unless the visitor paused it; with reduced motion it waits behind
+// the browser's own controls.
 function Monitor({
   film,
   label,
-  videoRef,
+  onProgress,
 }: {
   film: string;
   label: string;
-  videoRef?: React.RefObject<HTMLVideoElement>;
+  onProgress?: (share: number) => void;
 }) {
-  const ownRef = useRef<HTMLVideoElement>(null);
-  const video = videoRef ?? ownRef;
+  const video = useRef<HTMLVideoElement>(null);
+  const pausedByVisitor = useRef(false);
+  const [playing, setPlaying] = useState(false);
+  const reducedMotion = prefersReducedMotion();
 
   useEffect(() => {
-    if (videoRef || prefersReducedMotion()) return;
+    if (reducedMotion) return;
     const element = video.current!;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) element.play().catch(() => undefined);
-      else element.pause();
-    });
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !pausedByVisitor.current)
+          element.play().catch(() => undefined);
+        else element.pause();
+      },
+      { threshold: 0.35 },
+    );
     observer.observe(element);
     return () => observer.disconnect();
-  }, [video, videoRef]);
+  }, [reducedMotion]);
+
+  const togglePlaying = () => {
+    const element = video.current!;
+    pausedByVisitor.current = !element.paused;
+    if (element.paused) element.play().catch(() => undefined);
+    else element.pause();
+  };
 
   return (
     <figure className="monitor">
@@ -174,16 +175,33 @@ function Monitor({
         muted
         loop
         playsInline
-        preload={videoRef || film !== mainFilm ? "none" : "auto"}
-        controls={prefersReducedMotion()}
+        preload={film === mainFilm ? "auto" : "none"}
+        controls={reducedMotion}
         aria-label={label}
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        onTimeUpdate={
+          onProgress &&
+          ((event) =>
+            onProgress(
+              event.currentTarget.currentTime / event.currentTarget.duration ||
+                0,
+            ))
+        }
       />
-      <button
-        className="monitor-fullscreen"
-        onClick={() => enterFullscreen(video.current!)}
-      >
-        Full screen
-      </button>
+      {!reducedMotion && (
+        <div className="monitor-controls">
+          <button className="monitor-control" onClick={togglePlaying}>
+            {playing ? "Pause" : "Play"}
+          </button>
+          <button
+            className="monitor-control"
+            onClick={() => enterFullscreen(video.current!)}
+          >
+            Full screen
+          </button>
+        </div>
+      )}
     </figure>
   );
 }
@@ -191,37 +209,15 @@ function Monitor({
 function EngineWall() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [progress, setProgress] = useState(0);
-  const [inView, setInView] = useState(false);
-  const video = useRef<HTMLVideoElement>(null);
-  const wall = useRef<HTMLElement>(null);
   const concept = concepts[activeIndex];
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => setInView(entry.isIntersecting),
-      { threshold: 0.35 },
-    );
-    observer.observe(wall.current!);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const element = video.current!;
-    const start = () => {
-      if (inView && !prefersReducedMotion())
-        element.play().catch(() => undefined);
-    };
-    const follow = () =>
-      setProgress(Math.min(1, element.currentTime / concept.seconds));
+  const choose = (index: number) => {
+    setActiveIndex(index);
     setProgress(0);
-    start();
-    element.addEventListener("timeupdate", follow);
-    if (!inView) element.pause();
-    return () => element.removeEventListener("timeupdate", follow);
-  }, [concept, inView]);
+  };
 
   return (
-    <section id="engine" className="wall wall-black" ref={wall}>
+    <section id="engine" className="wall wall-black">
       <div className="panels engine">
         <h2 className="wall-title">The engine</h2>
         <div className="engine-concepts">
@@ -232,7 +228,7 @@ function EngineWall() {
                 <button
                   className="engine-group-name"
                   aria-expanded={open}
-                  onClick={() => setActiveIndex(firstIndexOf(group))}
+                  onClick={() => choose(firstIndexOf(group))}
                 >
                   {group.name}
                 </button>
@@ -243,7 +239,7 @@ function EngineWall() {
                         <button
                           className="engine-concept"
                           aria-current={item === concept}
-                          onClick={() => setActiveIndex(concepts.indexOf(item))}
+                          onClick={() => choose(concepts.indexOf(item))}
                         >
                           {item.title}
                         </button>
@@ -257,9 +253,10 @@ function EngineWall() {
         </div>
         <div className="engine-screen">
           <Monitor
+            key={concept.film}
             film={concept.film}
             label={`${concept.title}. ${concept.sentence}`}
-            videoRef={video}
+            onProgress={setProgress}
           />
           <div className="engine-progress" aria-hidden="true">
             <span style={{ transform: `scaleX(${progress})` }} />
