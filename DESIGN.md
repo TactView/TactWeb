@@ -114,6 +114,7 @@ Structure is the only ornament. The bezels and the one-weight lines of the syste
 Motion behaves like a panel being swapped: short ease-out snaps on state change, a wipe when a monitor changes film, and nothing that floats in on scroll.
 
 **Key Characteristics:**
+
 - Six-panel wall module that recomposes by whole panels (6, 3, 1).
 - Two wall materials only: evenly painted gold and matte black, alternating down the page, bounded by heavy black board edges.
 - Every length in one wall unit (1440 px design width); above 1440 px the stand scales as a whole.
@@ -126,11 +127,13 @@ Motion behaves like a panel being swapped: short ease-out snaps on state change,
 A two-material palette: painted gold and matte black board, with ink and cream as the type on each.
 
 ### Primary
+
 - **Painted Gold** (gold): the gold wall material, an even painted field under the wall light; the display colour on black walls; the progress fill; the footer text. Also the close's gold plaque, flat with no light.
 - **Lit Gold** (gold-light): the lit state. Hover colour for nav and concept lines, the dark plaque's lettering, the diagram engine's lettering, the focus ring on black.
 - **Unlit Gold** (gold-dim): concept lines not currently playing; scrollbar thumb. Used only at display sizes, where its contrast on board holds.
 
 ### Neutral
+
 - **Stand Board** (board): the fascia and every black wall; the page background.
 - **Cut-Vinyl Ink** (ink): all type on gold; the dark plaque; the diagram's engine block and its connecting lines; the focus ring on gold.
 - **Hall Cream** (cream): sentences and nav on black.
@@ -138,6 +141,7 @@ A two-material palette: painted gold and matte black board, with ink and cream a
 - **Rule on Board** (rule-on-board): the 1-unit rules of the concept list and the progress track.
 
 ### Named Rules
+
 **The Two Materials Rule.** A wall is gold or black, edge to edge. No third surface and no tinted panel; the only gradient is the gold wall's own light: a short shadow lip under the board above it (about 9 units), then a soft top light fading by mid-wall. Contrast between sections comes from switching material.
 
 **The Painted Wall Rule.** Gold is an even painted field, lit softly from above (the wall light: a pale cream wash at the top fading out by 45%, a faint dark settle at the foot). No grain, noise or texture on any surface, and no line between panels: a line beside a sentence makes it harder to read.
@@ -150,7 +154,9 @@ A two-material palette: painted gold and matte black board, with ink and cream a
 **Character:** Heavy condensed capitals cut like stand vinyl, legible across a room; a calm grotesque for the few sentences beneath them.
 
 ### Hierarchy
+
 Sizes are in wall units (1 unit = 1px at 1440 px wide and below, larger above).
+
 - **Display** (900, 64 to 168 units at 11vw, 0.82, uppercase): the close's headline only.
 - **Headline** (900, 48 to 108 units at 7vw, 0.86, uppercase): the hero's two vinyl lines across the full width; 34 to 80 units at 10.4vw on phones.
 - **Title** (900, 52 to 96 units at 6.2vw, 0.86, uppercase): wall titles, spanning all panels.
@@ -161,6 +167,7 @@ Sizes are in wall units (1 unit = 1px at 1440 px wide and below, larger above).
 - **Label** (600, 15 units, 1): fascia nav; 13 units for the monitor's full-screen button, 14 for the footer.
 
 ### Named Rules
+
 **The Size, Case and Place Rule.** Hierarchy is made by size, uppercase display and position on the panel grid. No boxes, badges or coloured labels to mark importance.
 
 **The Vinyl Contrast Rule.** On gold, display type is ink; on black, display type is gold. Cream is for sentences on black only.
@@ -184,9 +191,11 @@ Vertical rhythm is generous and fluid: wall titles sit on 56 to 104 units above,
 Flat. The walls are surfaces in one plane; the gold wall's top light is ambient, not depth. Depth exists only where a monitor is mounted, which casts one soft drop.
 
 ### Shadow Vocabulary
+
 - **Monitor drop** (`box-shadow: 0 calc(22 * var(--unit)) calc(40 * var(--unit)) calc(-24 * var(--unit)) rgba(20, 12, 0, 0.75)`): under every monitor bezel, nowhere else.
 
 ### Named Rules
+
 **The One Drop Rule.** Only monitors cast a shadow. Plaques, the diagram's engine block and text sit flat on the wall. On the black wall a drop cannot be seen, so a monitor there is edged instead with a 1-unit line of unlit gold, which keeps a dark film reading as a screen.
 
 ## Shapes
@@ -198,7 +207,9 @@ Square everywhere (0px radius). The form language is rectangles cut from the wal
 ## Components
 
 ### Buttons (Plaques)
+
 Character: a dark stand sign with one cut dash, the only call to action on its wall.
+
 - **Shape:** square (0px).
 - **Dark plaque:** ink slab, lit-gold uppercase display lettering at 22 units, padding 17 by 18 units, a 22 by 2 unit dash after the label in the text colour.
 - **Hover:** background goes to bezel black, the dash extends to 34 units over 200ms with `cubic-bezier(0.16, 1, 0.3, 1)`; colours change over 160ms ease-out.
@@ -206,22 +217,27 @@ Character: a dark stand sign with one cut dash, the only call to action on its w
 - **Focus:** 3-unit lit-gold outline offset 3 units; ink outline on gold walls.
 
 ### Navigation (Fascia)
+
 - **Fascia:** 112-unit black board, three columns: emblem left (58 units), wordmark image centred (76 units tall), nav right; a 6-unit black board edge below.
 - **Links:** cream Archivo 600 at 15 units, 2-unit transparent underline; hover turns text and underline lit gold over 160ms.
 - **Phones:** single centred column, emblem hidden, wordmark at min(72vw, 360 units).
 
 ### Monitor
+
 A flush black bezel (6 to 10 units at 0.7vw) around a 2:1 film, with the monitor drop. Each film is `/films/<name>.mp4` with its poster `/films/<name>.jpg`. A "Full screen" text button (13 units, cream on 72% black) sits bottom right, revealed on hover or focus and always visible on touch. Films play only while in view; with reduced motion they show controls and do not autoplay.
 
 ### Concept Reel (signature)
+
 The engine wall's concepts beside one monitor (under it at three panels and fewer), in three groups. Group names are heavy uppercase lines between 1-unit rules, unlit gold, the open group in gold; only the open group shows its concept lines, smaller uppercase in unlit gold, the playing one cream. The films caption themselves, so the wall shows no sentence of its own; each concept's sentence is its film's accessible description. A film replays until another concept is chosen; choosing a group plays its first concept. The monitor wipes in from the top when its film changes (360ms), and a 4-unit track in the rule colour beneath fills with gold as the film plays. Groups keep the list no taller than the monitor beside it, however many concepts there are.
 
 ### System Diagram (signature)
+
 Node names in subtitle type with a body sentence under each; the engine is an ink block with lit-gold lettering; nodes are joined by 1-unit ink connectors. On phones it collapses to one vertical 1-unit line with a short tick per node.
 
 ## Do's and Don'ts
 
 ### Do:
+
 - **Do** build every section as a full-width gold or black wall on the panel grid, which draws no lines.
 - **Do** span whole panels and recompose 6, 3, 1 at 1200px and 900px.
 - **Do** write every length as a multiple of `--unit` so the stand scales as one above 1440 px.
@@ -233,6 +249,7 @@ Node names in subtitle type with a body sentence under each; the engine is an in
 - **Do** animate state changes as short ease-out snaps (160 to 360ms) and disable them under reduced motion.
 
 ### Don't:
+
 - **Don't** put grain, noise or any texture on a wall or plaque.
 - **Don't** round any corner.
 - **Don't** put content in cards, outlined boxes or tinted panels; the wall is the container.

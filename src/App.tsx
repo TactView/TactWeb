@@ -208,9 +208,11 @@ function EngineWall() {
   useEffect(() => {
     const element = video.current!;
     const start = () => {
-      if (inView && !prefersReducedMotion()) element.play().catch(() => undefined);
+      if (inView && !prefersReducedMotion())
+        element.play().catch(() => undefined);
     };
-    const follow = () => setProgress(Math.min(1, element.currentTime / concept.seconds));
+    const follow = () =>
+      setProgress(Math.min(1, element.currentTime / concept.seconds));
     setProgress(0);
     start();
     element.addEventListener("timeupdate", follow);
@@ -287,8 +289,7 @@ function App() {
         <section className="wall wall-gold">
           <div className="panels hero">
             <h1 className="hero-headline">
-              Say what is wanted.{" "}
-              <br />
+              Say what is wanted. <br />
               The engine plans it.
             </h1>
             <p className="hero-lede">

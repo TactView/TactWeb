@@ -3,28 +3,38 @@
   font-weight: 100 900;
   font-display: swap;
   src: url("/fonts/big-shoulders-display-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
   font-family: "Big Shoulders Display";
   font-weight: 100 900;
   font-display: swap;
   src: url("/fonts/big-shoulders-display-latin-ext.woff2") format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
 }
 @font-face {
   font-family: "Archivo";
   font-weight: 100 900;
   font-display: swap;
   src: url("/fonts/archivo-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
   font-family: "Archivo";
   font-weight: 100 900;
   font-display: swap;
   src: url("/fonts/archivo-latin-ext.woff2") format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
 }
 
 @tailwind base;
@@ -44,7 +54,14 @@
   --panel-count: 6;
   --display: "Big Shoulders Display", "Archivo Narrow", sans-serif;
   --text: "Archivo", sans-serif;
-  --wall-light: linear-gradient(to bottom, rgba(23, 18, 10, 0.24), rgba(23, 18, 10, 0) calc(9 * var(--unit)), rgba(255, 238, 205, 0.13) calc(12 * var(--unit)), rgba(255, 238, 205, 0) 45%, rgba(40, 24, 4, 0.1));
+  --wall-light: linear-gradient(
+    to bottom,
+    rgba(23, 18, 10, 0.24),
+    rgba(23, 18, 10, 0) calc(9 * var(--unit)),
+    rgba(255, 238, 205, 0.13) calc(12 * var(--unit)),
+    rgba(255, 238, 205, 0) 45%,
+    rgba(40, 24, 4, 0.1)
+  );
 }
 
 html {
@@ -145,9 +162,11 @@ body {
 
 .wall-title {
   grid-column: 1 / -1;
-  font: 900 clamp(calc(52 * var(--unit)), 6.2vw, calc(96 * var(--unit)))/0.86 var(--display);
+  font: 900 clamp(calc(52 * var(--unit)), 6.2vw, calc(96 * var(--unit)))/0.86
+    var(--display);
   text-transform: uppercase;
-  padding: clamp(calc(56 * var(--unit)), 7vw, calc(104 * var(--unit))) 0 clamp(calc(28 * var(--unit)), 3vw, calc(44 * var(--unit)));
+  padding: clamp(calc(56 * var(--unit)), 7vw, calc(104 * var(--unit))) 0
+    clamp(calc(28 * var(--unit)), 3vw, calc(44 * var(--unit)));
 }
 
 .wall-black .wall-title {
@@ -160,7 +179,8 @@ body {
   position: relative;
   background: #000;
   padding: clamp(calc(6 * var(--unit)), 0.7vw, calc(10 * var(--unit)));
-  box-shadow: 0 calc(22 * var(--unit)) calc(40 * var(--unit)) calc(-24 * var(--unit)) rgba(20, 12, 0, 0.75);
+  box-shadow: 0 calc(22 * var(--unit)) calc(40 * var(--unit))
+    calc(-24 * var(--unit)) rgba(20, 12, 0, 0.75);
 }
 
 .wall-black .monitor {
@@ -249,12 +269,14 @@ body {
 /* Hero wall */
 
 .hero {
-  padding: clamp(calc(20 * var(--unit)), 1.4vw, calc(24 * var(--unit))) 0 clamp(calc(48 * var(--unit)), 5vw, calc(72 * var(--unit)));
+  padding: clamp(calc(20 * var(--unit)), 1.4vw, calc(24 * var(--unit))) 0
+    clamp(calc(48 * var(--unit)), 5vw, calc(72 * var(--unit)));
 }
 
 .hero-headline {
   grid-column: 1 / -1;
-  font: 900 clamp(calc(48 * var(--unit)), 7vw, calc(108 * var(--unit)))/0.86 var(--display);
+  font: 900 clamp(calc(48 * var(--unit)), 7vw, calc(108 * var(--unit)))/0.86
+    var(--display);
   text-transform: uppercase;
   letter-spacing: -0.005em;
   padding-bottom: clamp(calc(18 * var(--unit)), 1.8vw, calc(26 * var(--unit)));
@@ -262,7 +284,8 @@ body {
 
 .hero-lede {
   grid-column: 1 / span 5;
-  font: 500 clamp(calc(17 * var(--unit)), 1.15vw, calc(22 * var(--unit)))/1.4 var(--text);
+  font: 500 clamp(calc(17 * var(--unit)), 1.15vw, calc(22 * var(--unit)))/1.4
+    var(--text);
   padding-bottom: clamp(calc(16 * var(--unit)), 1.5vw, calc(24 * var(--unit)));
 }
 
@@ -314,7 +337,8 @@ body {
   display: block;
   width: 100%;
   text-align: left;
-  font: 900 clamp(calc(32 * var(--unit)), 2.8vw, calc(44 * var(--unit)))/1 var(--display);
+  font: 900 clamp(calc(32 * var(--unit)), 2.8vw, calc(44 * var(--unit)))/1
+    var(--display);
   text-transform: uppercase;
   color: var(--gold-dim);
   padding: calc(14 * var(--unit)) 0;
@@ -332,7 +356,8 @@ body {
 .engine-concept {
   display: block;
   text-align: left;
-  font: 800 clamp(calc(22 * var(--unit)), 1.9vw, calc(28 * var(--unit)))/0.95 var(--display);
+  font: 800 clamp(calc(22 * var(--unit)), 1.9vw, calc(28 * var(--unit)))/0.95
+    var(--display);
   text-transform: uppercase;
   color: var(--gold-dim);
   transition: color 160ms ease-out;
@@ -383,7 +408,11 @@ body {
 
 .system h3,
 .system dt {
-  font: 900 clamp(calc(26 * var(--unit)), 2.4vw, calc(36 * var(--unit)))/calc(40 * var(--unit)) var(--display);
+  font: 900
+    clamp(calc(26 * var(--unit)), 2.4vw, calc(36 * var(--unit)))/calc(
+      40 * var(--unit)
+    )
+    var(--display);
   text-transform: uppercase;
 }
 
@@ -486,21 +515,24 @@ body {
 /* Close */
 
 .close {
-  padding: clamp(calc(72 * var(--unit)), 8vw, calc(128 * var(--unit))) 0 clamp(calc(72 * var(--unit)), 8vw, calc(120 * var(--unit)));
+  padding: clamp(calc(72 * var(--unit)), 8vw, calc(128 * var(--unit))) 0
+    clamp(calc(72 * var(--unit)), 8vw, calc(120 * var(--unit)));
   row-gap: calc(28 * var(--unit));
   align-items: end;
 }
 
 .close-headline {
   grid-column: 1 / -1;
-  font: 900 clamp(calc(64 * var(--unit)), 11vw, calc(168 * var(--unit)))/0.82 var(--display);
+  font: 900 clamp(calc(64 * var(--unit)), 11vw, calc(168 * var(--unit)))/0.82
+    var(--display);
   text-transform: uppercase;
   color: var(--gold);
 }
 
 .close-sentence {
   grid-column: 1 / span 3;
-  font: 400 clamp(calc(18 * var(--unit)), 1.5vw, calc(22 * var(--unit)))/1.4 var(--text);
+  font: 400 clamp(calc(18 * var(--unit)), 1.5vw, calc(22 * var(--unit)))/1.4
+    var(--text);
 }
 
 .close .plaque {
