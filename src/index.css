@@ -210,9 +210,13 @@ body {
   opacity: 1;
 }
 
+/* On touch the controls stay in view, so they move to the top, clear of the films' captions. */
+
 @media (hover: none) {
   .monitor-controls {
     opacity: 1;
+    top: clamp(calc(6 * var(--unit)), 0.7vw, calc(10 * var(--unit)));
+    bottom: auto;
   }
 }
 
