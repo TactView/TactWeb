@@ -69,15 +69,21 @@ const conceptGroups: ConceptGroup[] = [
         film: "stops-and-asks",
       },
       {
-        title: "Reads the situation",
+        title: "Proposes, you decide",
         sentence:
-          "Asked for its assessment, the AI evaluation sees enemies on the supply run's way and plans it away from them. You rate the answer and can take the change back.",
+          "Asked for its assessment, the AI evaluation proposes a safer profile, and one press sets it.",
+        film: "ai-evaluation-proposes",
+      },
+      {
+        title: "Acts when you let it",
+        sentence:
+          "Set to act by itself, the AI evaluation changes the profile; you rate the answer and take the change back in one press.",
         film: "ai-evaluation-reads",
       },
       {
         title: "Takes your rule",
         sentence:
-          "You write a rule in your own words. The next assessment keeps to it and says which rule holds it back.",
+          "Your rule outranks its judgement: it keeps to the roads and says which rule holds it back.",
         film: "ai-evaluation-rule",
       },
     ],
