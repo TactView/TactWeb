@@ -1,68 +1,26 @@
 # TactWeb
 
-A modern React web application built with Vite, TypeScript, and Tailwind CSS.
+The TactView home page: one page (`src/App.tsx`, styles in `src/index.css`) built with React, Vite and TypeScript.
+Films and their posters are in `public/films/`, fonts in `public/fonts/`. The design is recorded in `DESIGN.md`, the
+product context in `PRODUCT.md`.
 
-## Development Setup
+## Running it
 
-### Prerequisites
-
-- Node.js (v18 or higher)
-- npm or yarn
-
-### Getting Started
-
-1. **Install dependencies:**
-
-   ```bash
-   npm install
-   ```
-
-2. **Start development server:**
-
-   ```bash
-   npm run dev
-   ```
-
-   This will start the development server on `http://localhost:3002` with hot reload enabled.
-
-3. **Alternative development commands:**
-   ```bash
-   npm run dev:open    # Start dev server and automatically open browser
-   ```
-
-### Available Scripts
-
-- `npm run dev` - Start development server with hot reload
-- `npm run dev:open` - Start development server and open browser
-- `npm run build` - Build for production
-- `npm run build:dev` - Build for development (with source maps)
-- `npm run serve` - Preview production build locally
-- `npm run serve:open` - Preview production build and open browser
-- `npm run lint` - Run ESLint
-- `npm run lint:fix` - Run ESLint and fix issues automatically
-- `npm run type-check` - Check TypeScript types without emitting files
-- `npm run clean` - Clean build directory
-
-### Development Features
-
-- ⚡ **Hot Module Replacement (HMR)** - Instant updates without page refresh
-- 🔧 **TypeScript** - Type safety and better developer experience
-- 🎨 **Tailwind CSS** - Utility-first CSS framework
-- 📦 **Vite** - Fast build tool and development server
-- 🧹 **ESLint** - Code linting and formatting
-
-### Environment Variables
-
-Copy `.env.example` to `.env.local` and modify values as needed:
+Node.js 18 or later.
 
 ```bash
-cp .env.example .env.local
+npm ci            # install the locked dependencies
+npm run dev       # dev server on http://localhost:3002 (next free port if taken), opens a browser
+npm run build     # production build into dist/, what the host runs
+npm run serve     # serve dist/ on http://localhost:4173
 ```
 
-## Building for Production
+## Checks
 
 ```bash
-npm run build
+npm run type-check     # tsc over the app and the Vite config
+npm run lint           # ESLint
+npx prettier --check . # formatting (npx fetches Prettier); .impeccable/ and dist/ are left out
 ```
 
-The built files will be in the `dist/` directory.
+Text files are kept with LF line endings (`.gitattributes`), so the formatting check passes on any checkout.
